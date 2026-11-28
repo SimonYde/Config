@@ -171,7 +171,6 @@ in
     configFile.text = # nu
       ''
         $env.NU_LIB_DIRS ++= [ '${pkgs.nu_scripts}/share/nu_scripts' ]
-        source ${config.lib.meta.mkMutableSymlink ./config.nu}
       '';
 
     plugins = with pkgs.nushellPlugins; [
