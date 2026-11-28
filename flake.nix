@@ -339,7 +339,7 @@
         };
 
         sisyphos-wsl = mkWslSystem {
-          hostname = "sisyphos-wsl";
+          hostname = "sisyphos";
         };
 
         iso = mkSystem {

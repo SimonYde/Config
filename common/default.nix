@@ -28,11 +28,7 @@ in
     ./applications
   ];
 
-  age = {
-    ageBin = getExe pkgs.rage;
-
-    secrets.pc-password.file = "${inputs.secrets}/pc-password.age";
-  };
+  age.ageBin = getExe pkgs.rage;
 
   system.stateVersion = mkDefault (throw "stateVersion should be defined.");
 
@@ -173,7 +169,7 @@ in
       ${username} = {
         isNormalUser = true;
         shell = pkgs.nushell-wrapped;
-        hashedPasswordFile = config.age.secrets.pc-password.path;
+        hashedPasswordFile = "${inputs.secrets}/pc-password";
         description = "Simon Yde";
         extraGroups = [ "wheel" ];
 

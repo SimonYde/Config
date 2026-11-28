@@ -1274,11 +1274,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1795203149,
-        "narHash": "sha256-YTXcd23xRNj6i9+2+PEG/8kpN9hIPPBAON+z0pSglXY=",
+        "lastModified": 1795902860,
+        "narHash": "sha256-Vu7mPLhX53D/iFVE1BTWMDyDNoeFYLqWkKb8J1R5bLQ=",
         "ref": "refs/heads/master",
-        "rev": "8f32f505ca6b45f96f18e790f3aa6812f89195e7",
-        "revCount": 68,
+        "rev": "a029e2c19d7b8cca4a227480cc9317e18579732b",
+        "revCount": 70,
         "type": "git",
         "url": "ssh://git@github.com/SimonYde/secrets.git"
       },
