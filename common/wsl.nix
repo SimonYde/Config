@@ -3,6 +3,7 @@
   pkgs,
   inputs,
   username,
+  lib,
   ...
 }:
 {
@@ -33,6 +34,21 @@
   };
 
   networking.firewall.enable = false;
+
+  # Reuse the shared ssh-agent from common/applications/development.nix, but
+  # bridge it to the Windows OpenSSH agent instead of running a local one.
+  # The socket path and the nix-daemon environment stay inherited, so this is
+  # a drop-in replacement for the upstream `ssh-agent` unit.
+  systemd.services.ssh-agent = {
+    # wsl2-ssh-agent resolves its default socket via $HOME even when --socket
+    # is given, so the system service needs HOME set (unlike ssh-agent).
+    environment.HOME = "/home/${username}";
+
+    serviceConfig = {
+      ExecStart = lib.mkForce "${lib.getExe pkgs.wsl2-ssh-agent} --foreground --socket=${config.environment.variables.SSH_AUTH_SOCK}";
+      Restart = "on-failure";
+    };
+  };
 
   home-manager.users.${username} = {
     programs.nushell.shellAliases = {
