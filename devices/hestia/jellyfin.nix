@@ -5,6 +5,7 @@
 }:
 let
   inherit (config.syde) server;
+  inherit (server) internalDomain baseDomain;
   inherit (cfg) mediaDir;
 
   cfg = config.services.jellyfin;
@@ -62,7 +63,7 @@ in
       nginx = {
         upstreams.jellyfin.servers."127.0.0.1:8096" = { };
 
-        virtualHosts."film.${config.syde.server.baseDomain}".locations = {
+        virtualHosts."film.${baseDomain}".locations = {
           "/metrics" = {
             proxyPass = "http://jellyfin";
             proxyWebsockets = true;
@@ -70,6 +71,15 @@ in
           };
 
           "/" = {
+            proxyPass = "http://jellyfin";
+            proxyWebsockets = true;
+          };
+        };
+
+        virtualHosts."film.${internalDomain}" = {
+          isInternal = true;
+
+          locations."/" = {
             proxyPass = "http://jellyfin";
             proxyWebsockets = true;
           };

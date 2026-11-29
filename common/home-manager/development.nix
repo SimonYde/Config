@@ -229,7 +229,7 @@ in
         rbw = {
           enable = true;
           settings = {
-            email = "bitwarden@simonyde.com";
+            email = "mail@simonyde.com";
             base_url = "https://password.tmcs.dk/";
             lock_timeout = 60 * 60 * 24;
             pinentry = pkgs.pinentry-tty;
