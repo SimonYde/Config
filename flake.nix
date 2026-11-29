@@ -72,6 +72,15 @@
       };
     };
 
+    gramps-web-nix = {
+      # Native Nix packaging for Gramps Web, used by common/services/gramps-web.nix
+      url = "github:nSimonFR/gramps-web-nix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+      };
+    };
+
     agenix = {
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";

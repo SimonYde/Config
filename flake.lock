@@ -539,6 +539,29 @@
         "type": "gitlab"
       }
     },
+    "gramps-web-nix": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795522195,
+        "narHash": "sha256-tNOSQXRjZWcNHvkKENSS9NeoKBYUgo+iLshQxfEtqp8=",
+        "owner": "nSimonFR",
+        "repo": "gramps-web-nix",
+        "rev": "cbb61b1618207f8f995a91ae9bedb3f880446ebf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nSimonFR",
+        "repo": "gramps-web-nix",
+        "type": "github"
+      }
+    },
     "grawlix": {
       "inputs": {
         "grawlix": "grawlix_2",
@@ -1167,6 +1190,7 @@
         "flake-compat": "flake-compat",
         "flake-parts": "flake-parts",
         "flake-utils": "flake-utils",
+        "gramps-web-nix": "gramps-web-nix",
         "grawlix": "grawlix",
         "home-manager": "home-manager",
         "kattis-cli": "kattis-cli",
@@ -1274,11 +1298,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1795902860,
-        "narHash": "sha256-Vu7mPLhX53D/iFVE1BTWMDyDNoeFYLqWkKb8J1R5bLQ=",
+        "lastModified": 1795968936,
+        "narHash": "sha256-1C8bSRriKmZahak/cvfmVM+NMZByD2twDNJiFVweCOQ=",
         "ref": "refs/heads/master",
-        "rev": "a029e2c19d7b8cca4a227480cc9317e18579732b",
-        "revCount": 70,
+        "rev": "36a613421f5612868ea044ee92cac93ea1b07324",
+        "revCount": 71,
         "type": "git",
         "url": "ssh://git@github.com/SimonYde/secrets.git"
       },

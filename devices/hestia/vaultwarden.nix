@@ -1,8 +1,21 @@
 { config, inputs, ... }:
 let
   inherit (config.syde) server email;
+
+  vaultwardenUrl = "https://password.${server.baseDomain}";
+  kanidmClientId = "vaultwarden";
 in
 {
+  # Kanidm side (run manually):
+  #   kanidm group create vaultwarden_users
+  #   kanidm system oauth2 create vaultwarden "Vaultwarden" https://password.tmcs.dk
+  #   kanidm system oauth2 add-redirect-url vaultwarden https://password.tmcs.dk/identity/connect/oidc-signin
+  #   kanidm system oauth2 update-scope-map vaultwarden vaultwarden_users openid email profile
+  #   kanidm group add-members vaultwarden_users <user>
+  #   kanidm system oauth2 show-basic-secret vaultwarden
+  #
+  # Add the resulting secret to the vaultwarden age environment file:
+  #   SSO_CLIENT_SECRET=<basic secret>
   age.secrets.vaultwarden = {
     file = "${inputs.secrets}/vaultwarden.age";
     owner = "vaultwarden";
@@ -14,7 +27,7 @@ in
 
       dbBackend = "postgresql";
 
-      environmentFile = "/run/agenix/vaultwarden";
+      environmentFile = config.age.secrets.vaultwarden.path;
 
       config = {
         ROCKET_ADDRESS = "127.0.0.1";
@@ -26,8 +39,27 @@ in
 
         DATABASE_URL = "postgresql://vaultwarden@/vaultwarden";
 
-        DOMAIN = "https://password.${server.baseDomain}";
+        DOMAIN = vaultwardenUrl;
         SIGNUPS_ALLOWED = false;
+
+        SSO_ENABLED = true;
+        SSO_AUTHORITY = "https://${server.authDomain}/oauth2/openid/${kanidmClientId}";
+        SSO_CLIENT_ID = kanidmClientId;
+        # SSO_CLIENT_SECRET comes from the environmentFile above.
+        SSO_SCOPES = "email profile";
+        # Keep Vaultwarden invite-only: existing accounts are linked by email on
+        # first SSO login, but SSO cannot create new accounts. Set this to true
+        # if membership of the Kanidm group should be enough to get an account.
+        SSO_SIGNUPS_ALLOWED = true;
+        SSO_SIGNUPS_MATCH_EMAIL = true;
+        # Uncomment once SSO works to disable master-password login. Note that
+        # some Bitwarden clients handle SSO redirects poorly, and the master
+        # password is still required to unlock the vault.
+        # SSO_ONLY = true;
+        #
+        # Kanidm does not implement offline_access. If clients end up stuck
+        # with an expired session, let Vaultwarden manage the session instead.
+        # SSO_AUTH_ONLY_NOT_SESSION = true;
 
         PUSH_ENABLED = true;
 
