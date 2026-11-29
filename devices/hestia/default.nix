@@ -17,6 +17,7 @@ in
     ./blackbox_exporter.nix
     ./collabora-online.nix
     ./fail2ban.nix
+    ./gramps-web.nix
     ./immich.nix
     ./jellyfin.nix
     ./mealie.nix
