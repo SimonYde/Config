@@ -46,7 +46,7 @@ declare "scrape_url" {
 		default  = "/metrics"
 	}
 
-	scrape {
+	scrape "default" {
 		name         = argument.name.value
 		metrics_path = argument.metrics_path.value
 		targets      = [
