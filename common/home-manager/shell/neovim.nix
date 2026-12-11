@@ -64,7 +64,7 @@ in
           # ----- UI -----
           lspsaga-nvim
           nvim-ufo
-          nvim-treesitter
+          (nvim-treesitter.withAllGrammars)
           nvim-treesitter-context
           nvim-treesitter-textobjects
           render-markdown-nvim

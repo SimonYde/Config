@@ -11,19 +11,6 @@ Config.now_if_args(function()
         end,
     })
 
-    vim.lsp.config('basedpyright', {
-        settings = {
-            basedpyright = {
-                disableOrganizeImports = true,
-                analysis = {
-                    autoSearchPaths = true,
-                    useLibraryCodeForTypes = true,
-                    diagnosticMode = 'openFilesOnly',
-                },
-            },
-        },
-    })
-
     vim.lsp.config('harper_ls', {
         filetypes = { 'typst', 'markdown', 'latex' },
         settings = {
@@ -215,7 +202,6 @@ Config.now_if_args(function()
     })
 
     vim.lsp.enable({
-        'basedpyright',
         'bashls',
         'clangd',
         'harper_ls',

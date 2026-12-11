@@ -453,8 +453,6 @@ in
 
     (mkIf cfg.python.enable {
       home.packages = [
-        pkgs.basedpyright
-
         (pkgs.python3.withPackages (
           pythonPkgs: with pythonPkgs; [
             types-requests
