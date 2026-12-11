@@ -31,10 +31,12 @@ in
           bind_hosts = [
             "127.0.0.2"
             "192.168.1.200" # LAN IP
+            "100.109.102.169" # netbird
+            "fdfa:fe4a:6cb4:6dc1:fe37:3e8f:729a:bfd7" # netbird
           ];
           upstream_dns = [
-            "tls://9.9.9.9"
-            "tls://149.112.112.112"
+            "quic://9.9.9.9"
+            "quic://149.112.112.112"
           ];
           fallback_dns = mkForce [ ];
         };

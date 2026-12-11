@@ -35,11 +35,11 @@ in
       collabora-online = {
         port = 9980;
 
-        package = pkgs.collabora-online.overrideAttrs (old: {
-          postInstall = old.postInstall + ''
-            ${lib.getExe' pkgs.openssh "ssh-keygen"} -t rsa -N "" -m PEM -f $out/etc/coolwsd/proof_key
-          '';
-        });
+        # package = pkgs.collabora-online.overrideAttrs (old: {
+        #   postInstall = old.postInstall + ''
+        #     ${lib.getExe' pkgs.openssh "ssh-keygen"} -t rsa -N "" -m PEM -f $out/etc/coolwsd/proof_key
+        #   '';
+        # });
 
         aliasGroups = [
           {

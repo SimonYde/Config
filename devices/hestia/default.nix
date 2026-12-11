@@ -165,8 +165,13 @@ in
     hostId = "ef847b13";
 
     useDHCP = false;
-    firewall.allowedUDPPorts = [ 5353 ]; # mDNS
+    firewall.allowedUDPPorts = [
+      53 # Allow access to resolved-dns
+      5353 # mDNS
+    ];
   };
+
+  services.resolved.settings.Resolve.DNSStubListenerExtra = [ "192.168.200.200" ];
 
   systemd.network = {
     enable = true;
