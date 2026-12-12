@@ -15,6 +15,20 @@ let
   ippPort = 2288;
   ippUploadPort = 2289;
   cfg = config.services.immich;
+
+  # Immich's unit starts long before its API is listening. IPP only logs a
+  # warning when its startup check fails, so gate it on a real readiness probe.
+  waitForImmich = pkgs.writeShellScript "wait-for-immich" ''
+    for _ in {1..60}; do
+      if ${pkgs.curl}/bin/curl -fsS --max-time 2 \
+        http://127.0.0.1:${toString cfg.port}/api/server/ping >/dev/null; then
+        exit 0
+      fi
+      ${pkgs.coreutils}/bin/sleep 1
+    done
+    echo "Immich did not become reachable in time" >&2
+    exit 1
+  '';
 in
 {
 
@@ -41,9 +55,20 @@ in
       "::1" = [ hostName ];
     };
 
-    # Without this IPP builds link-preview URLs from the plain HTTP request
-    # that nginx forwards, producing http:// instead of https://.
-    systemd.services.immich-public-proxy.environment.PUBLIC_BASE_URL = "https://${ippHostName}";
+    # IPP has no ordering against Immich, and Immich's API is not listening for
+    # several seconds after its unit starts. Wait for it instead of racing it.
+    systemd.services = {
+      immich-public-proxy = {
+        wants = [ "immich-server.service" ];
+        after = [ "immich-server.service" ];
+        serviceConfig.ExecStartPre = waitForImmich;
+      };
+      immich-public-proxy-upload = {
+        wants = [ "immich-server.service" ];
+        after = [ "immich-server.service" ];
+        serviceConfig.ExecStartPre = waitForImmich;
+      };
+    };
 
     services = {
       immich = {
@@ -102,6 +127,9 @@ in
       immich-public-proxy = {
         enable = true;
         package = pkgs.immich-public-proxy;
+        # Without this IPP builds link-preview URLs from the plain HTTP request
+        # that nginx forwards, producing http:// instead of https://.
+        publicBaseUrl = "https://${ippHostName}";
         # IPP must reach Immich over the local interface, not through the
         # public nginx vhost (which would also mean a round-trip through TLS).
         immichUrl = "http://127.0.0.1:2283";
