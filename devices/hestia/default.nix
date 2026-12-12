@@ -87,6 +87,7 @@ in
   ];
 
   boot = {
+    kernelParams = [ "panic=30" ];
     loader = {
       systemd-boot.enable = true;
       efi.canTouchEfiVariables = true;
@@ -107,6 +108,12 @@ in
   };
 
   hardware.enableRedistributableFirmware = true;
+
+  # A hung kernel reboots instead of sitting dead until someone power-cycles.
+  systemd.settings.Manager.RuntimeWatchdogSec = "60s";
+
+  # Temperature history (k10temp/amdgpu) for post-mortem analysis.
+  environment.systemPackages = [ pkgs.lm_sensors ];
 
   services = {
     fwupd.enable = false;

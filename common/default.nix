@@ -107,7 +107,7 @@ in
 
     dbus.implementation = "broker";
 
-    journald.settings.Journal.SystemMaxUse = "100M";
+    journald.settings.Journal.SystemMaxUse = "2G";
 
     openssh = {
       enable = true;
