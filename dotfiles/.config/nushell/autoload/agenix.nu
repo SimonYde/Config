@@ -4,7 +4,7 @@ module agenix {
         let file = mktemp
         log info $"Created `($file)` to store key"
 
-        rbw get "SSH syde" | save -f $file
+        rbw get "Age Syde" | save -f $file
         log info $"Wrote private key to `($file)`"
 
         try {
@@ -20,7 +20,7 @@ module agenix {
         let file = mktemp
         log info $"Created `($file)` to store key"
 
-        rbw get "SSH syde" | save -f $file
+        rbw get "Age Syde" | save -f $file
         log info $"Wrote private key to `($file)`"
 
         try {

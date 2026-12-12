@@ -10,13 +10,10 @@ let
 in
 {
   imports = [
-    inputs.agenix.homeManagerModules.default
     ./shell
   ];
 
   xdg.enable = true;
-
-  age.package = pkgs.rage;
 
   # Save a bit of space on servers.
   manual.manpages.enable = false;

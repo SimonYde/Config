@@ -28,7 +28,10 @@ in
     ./applications
   ];
 
-  age.ageBin = getExe pkgs.rage;
+  age = {
+    ageBin = getExe pkgs.rage;
+    identityPaths = [ "/etc/agenix/id" ];
+  };
 
   system.stateVersion = mkDefault (throw "stateVersion should be defined.");
 
@@ -201,6 +204,22 @@ in
 
     # Clean up /var/tmp/nix way more often
     tmpfiles.rules = [ "d /var/tmp/nix 1777 root root 1d" ];
+
+    services.ensure-agenix-identity = {
+      wantedBy = [ "multi-user.target" ];
+      description = "Ensure an agenix identity for this host exists";
+      unitConfig.ConditionPathExists = "!/etc/agenix/id";
+      serviceConfig.Type = "oneshot";
+
+      path = [
+        pkgs.coreutils
+        pkgs.rage
+      ];
+      script = ''
+        mkdir -m 600 -p /etc/agenix
+        rage-keygen -o /etc/agenix/id
+      '';
+    };
   };
 
   system = {
