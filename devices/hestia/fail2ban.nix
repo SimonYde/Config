@@ -54,8 +54,10 @@ in
     services.fail2ban = {
       enable = true;
 
-      # Do not consider tailnet traffic.
-      ignoreIP = [ "100.64.0.0/10" ];
+      ignoreIP = [
+        "100.64.0.0/24" # Headscale nodes
+        "100.109.0.0/16" # NetBird overlay
+      ];
 
       jails = mapAttrs (name: value: {
         settings = {

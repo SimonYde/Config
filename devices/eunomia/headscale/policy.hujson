@@ -1,0 +1,25 @@
+// Headscale policy for ts.simonyde.com.
+//
+// No ACLs or grants are defined on purpose: with neither present, Headscale
+// compiles the tailnet filter to tailcfg.FilterAllowAll, which is the same
+// allow-everything behaviour the tailnet had before this file existed. This
+// file only exists to grant node capabilities.
+//
+// disable-linux-cgnat-drop-rule is needed because Tailscale and NetBird share
+// the CGNAT range: Tailscale installs
+//   iifname != "tailscale0" ip saddr 100.64.0.0/10 drop
+// in table ip filter/ts-input, and NetBird's IPv4 overlay (100.109.0.0/16)
+// falls inside that range. NetBird only gets through because it inserts an
+// iifname "nb0" accept rule into Tailscale's external chains, which vanishes
+// whenever tailscaled recreates them - silently breaking all NetBird IPv4
+// traffic (IPv6 is unaffected) until netbird is restarted. This capability
+// makes tailscaled use a `return` instead of `drop`.
+// https://tailscale.com/docs/reference/troubleshooting/network-configuration/cgnat-conflicts
+{
+  "nodeAttrs": [
+    {
+      "target": ["*"],
+      "attr": ["disable-linux-cgnat-drop-rule"],
+    },
+  ],
+}

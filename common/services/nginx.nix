@@ -26,8 +26,9 @@ in
         "10.0.0.0/8"
         "172.16.0.0/12"
         "192.168.0.0/16"
-        "100.64.0.0/10" # Tailscale and NetBird (CGNAT range)
+        "100.64.0.0/24" # Tailscale
         "fd7a:115c:a1e0::/48" # Tailscale IPv6
+        "100.109.0.0/16" # NetBird
         "fdfa:fe4a:6cb4:6dc1::/64" # NetBird IPv6
       ];
       description = ''

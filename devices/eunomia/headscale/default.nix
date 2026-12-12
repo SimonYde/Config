@@ -34,6 +34,14 @@ in
           v4 = "100.64.0.0/10";
         };
 
+        # Grants `disable-linux-cgnat-drop-rule` so tailscaled stops dropping
+        # NetBird's IPv4 overlay, which lives inside Tailscale's CGNAT range.
+        # The file defines no ACLs, so the tailnet keeps its allow-all policy.
+        policy = {
+          mode = "file";
+          path = ./policy.hujson;
+        };
+
         database = {
           type = "postgres";
           postgres = {

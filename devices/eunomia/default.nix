@@ -18,7 +18,7 @@ in
 
     ./backup.nix
 
-    ./headscale.nix
+    ./headscale
     ./kanidm
 
     ./turn.nix
