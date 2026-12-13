@@ -26,6 +26,7 @@ in
         # to the hosted NetBird management/IdP. Adding a real log file keeps the
         # CLI talking to the daemon, where the flag is honored and persisted.
         environment.NB_LOG_FILE = "console,${config.services.netbird.clients.default.dir.state}/client.log";
+        environment.NB_ENABLE_PQ_MLKEM = "true";
       };
     };
   };

@@ -155,14 +155,20 @@ in
                 "-/run/systemd/resolve/io.systemd.Resolve"
                 "-/run/systemd/resolve/io.systemd.Resolve.Monitor"
               ];
+              # BindReadOnlyPaths follows /etc/resolv.conf's symlink, so on
+              # systemd-resolved systems the mount lands on
+              # /run/systemd/resolve/stub-resolv.conf. resolved rewrites that
+              # file atomically (rename), which detaches the bind mount and
+              # leaves the unit reading the host's stub-resolv.conf
+              # (nameserver 127.0.0.53, unreachable inside the namespace).
+              # A private /run/systemd/resolve keeps the mount stable and makes
+              # sure the mount target exists during early boot.
+              TemporaryFileSystem = lib.optionals osConfig.services.resolved.enable [
+                "/run/systemd/resolve"
+              ];
               BindReadOnlyPaths = [
                 "/etc/netns/${cfg.namespace}/resolv.conf:/etc/resolv.conf:norbind"
                 "/etc/netns/${cfg.namespace}/nsswitch.conf:/etc/nsswitch.conf:norbind"
-              ]
-              ++ lib.optionals osConfig.services.resolved.enable [
-                # Workaround for systemd BindReadOnlyPaths following the resolv.conf
-                # symlink created by systemd-resolved (systemd/systemd#32366).
-                "/etc/netns/${cfg.namespace}/resolv.conf:/run/systemd/resolve/stub-resolv.conf:norbind"
               ];
             };
           };

@@ -9,6 +9,7 @@
 
 let
   inherit (lib)
+    mkForce
     getExe
     mkDefault
     mapAttrs
@@ -58,7 +59,7 @@ in
   zramSwap.enable = true;
 
   nix = {
-    package = lib.mkDefault inputs.lix.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    package = mkDefault inputs.lix.packages.${pkgs.stdenv.hostPlatform.system}.default;
     channel.enable = false;
 
     distributedBuilds = true;
@@ -69,7 +70,7 @@ in
         "self=flake:self"
       ];
       trusted-users = [ username ];
-      substituters = lib.mkForce [
+      substituters = mkForce [
         "http://localhost${config.services.ncro.settings.server.listen}"
       ];
     };
