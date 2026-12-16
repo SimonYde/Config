@@ -99,6 +99,10 @@ in
       allowedTCPPorts = [ 53 ];
     };
 
+    systemd.services.adguardhome.after = [
+      "netbird.service"
+    ];
+
     systemd.services.prometheus-adguard-exporter = {
       description = "Prometheus exporter for AdGuard Home";
       wantedBy = [ "multi-user.target" ];
