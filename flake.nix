@@ -271,7 +271,6 @@
       patches =
         p: with p; {
           nixpkgs = [
-            (npr 586160 "sha256-PHK6JiCTffKApdWCi22sAATibWvy0COe8dLc3MsJI44=") # netbird 0.85.1
           ];
         };
     }; {

@@ -99,9 +99,17 @@ in
       allowedTCPPorts = [ 53 ];
     };
 
-    systemd.services.adguardhome.after = [
-      "netbird.service"
-    ];
+    # AdGuard Home binds the NetBird overlay addresses, but on boot NetBird
+    # needs DNS (via systemd-resolved -> AdGuard Home) to reach its management
+    # server before it can assign those addresses.  Allowing non-local binds
+    # lets AdGuard Home start and serve DNS before NetBird connects, and then
+    # seamlessly receive queries on the overlay addresses once nb0 comes up.
+    boot.kernel.sysctl = {
+      "net.ipv4.ip_nonlocal_bind" = true;
+      "net.ipv6.ip_nonlocal_bind" = true;
+    };
+
+    systemd.services.netbird.after = [ "adguardhome.service" ];
 
     systemd.services.prometheus-adguard-exporter = {
       description = "Prometheus exporter for AdGuard Home";
