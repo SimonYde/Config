@@ -2,7 +2,6 @@
 
 const SERVICES = [
     waybar.service
-    hyprland-autoname-workspaces.service
     tailscale-systray.service
     network-manager-applet.service
     random-wallpaper.timer

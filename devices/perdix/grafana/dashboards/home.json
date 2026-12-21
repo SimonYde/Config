@@ -70,9 +70,6 @@
       "type": "alertlist"
     },
     {
-      "id": 100,
-      "type": "row",
-      "title": "Availability",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -80,31 +77,24 @@
         "x": 0,
         "y": 3
       },
-      "panels": []
+      "id": 100,
+      "panels": [],
+      "title": "Availability",
+      "type": "row"
     },
     {
-      "id": 101,
-      "type": "stat",
-      "title": "Fleet scrape health",
-      "description": "Percentage of Prometheus scrape targets currently up.",
       "datasource": {
         "type": "prometheus",
         "uid": "mimir"
       },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 0,
-        "y": 4
-      },
+      "description": "Percentage of Prometheus scrape targets currently up.",
       "fieldConfig": {
         "defaults": {
-          "unit": "percent",
-          "min": 0,
-          "max": 100,
           "color": {
             "mode": "thresholds"
           },
+          "max": 100,
+          "min": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -120,10 +110,18 @@
                 "value": 100
               }
             ]
-          }
+          },
+          "unit": "percent"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 4
+      },
+      "id": 101,
       "options": {
         "colorMode": "background",
         "graphMode": "area",
@@ -138,19 +136,45 @@
       },
       "targets": [
         {
-          "refId": "A",
-          "expr": "100 * avg(up)"
+          "expr": "100 * avg(up)",
+          "refId": "A"
         }
-      ]
+      ],
+      "title": "Fleet scrape health",
+      "type": "stat"
     },
     {
-      "id": 102,
-      "type": "stat",
-      "title": "External probes",
-      "description": "Availability of all configured blackbox probes.",
       "datasource": {
         "type": "prometheus",
         "uid": "mimir"
+      },
+      "description": "Availability of all configured blackbox probes.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "max": 100,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red"
+              },
+              {
+                "color": "orange",
+                "value": 99
+              },
+              {
+                "color": "green",
+                "value": 100
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 4,
@@ -158,14 +182,41 @@
         "x": 4,
         "y": 4
       },
+      "id": 102,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "value"
+      },
+      "targets": [
+        {
+          "expr": "100 * avg(probe_success)",
+          "refId": "A"
+        }
+      ],
+      "title": "External probes",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "mimir"
+      },
+      "description": "NGINX, PostgreSQL, and AdGuard exporter health.",
       "fieldConfig": {
         "defaults": {
-          "unit": "percent",
-          "min": 0,
-          "max": 100,
           "color": {
             "mode": "thresholds"
           },
+          "max": 100,
+          "min": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -181,37 +232,10 @@
                 "value": 100
               }
             ]
-          }
+          },
+          "unit": "percent"
         },
         "overrides": []
-      },
-      "options": {
-        "colorMode": "background",
-        "graphMode": "area",
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "textMode": "value"
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "expr": "100 * avg(probe_success)"
-        }
-      ]
-    },
-    {
-      "id": 103,
-      "type": "stat",
-      "title": "Core services",
-      "description": "NGINX, PostgreSQL, and AdGuard exporter health.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "mimir"
       },
       "gridPos": {
         "h": 4,
@@ -219,33 +243,7 @@
         "x": 8,
         "y": 4
       },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "percent",
-          "min": 0,
-          "max": 100,
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "red"
-              },
-              {
-                "color": "orange",
-                "value": 99
-              },
-              {
-                "color": "green",
-                "value": 100
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
+      "id": 103,
       "options": {
         "colorMode": "background",
         "graphMode": "area",
@@ -260,29 +258,21 @@
       },
       "targets": [
         {
-          "refId": "A",
-          "expr": "100 * avg(up{job=~\"nginx|postgres|adguard\"})"
+          "expr": "100 * avg(up{job=~\"nginx|postgres|adguard\"})",
+          "refId": "A"
         }
-      ]
+      ],
+      "title": "Core services",
+      "type": "stat"
     },
     {
-      "id": 104,
-      "type": "stat",
-      "title": "Failed probes",
-      "description": "Current blackbox probes reporting failure.",
       "datasource": {
         "type": "prometheus",
         "uid": "mimir"
       },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 12,
-        "y": 4
-      },
+      "description": "Current blackbox probes reporting failure.",
       "fieldConfig": {
         "defaults": {
-          "unit": "none",
           "color": {
             "mode": "thresholds"
           },
@@ -297,10 +287,18 @@
                 "value": 1
               }
             ]
-          }
+          },
+          "unit": "none"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 12,
+        "y": 4
+      },
+      "id": 104,
       "options": {
         "colorMode": "background",
         "graphMode": "none",
@@ -315,29 +313,21 @@
       },
       "targets": [
         {
-          "refId": "A",
-          "expr": "sum(1 - probe_success)"
+          "expr": "sum(1 - probe_success)",
+          "refId": "A"
         }
-      ]
+      ],
+      "title": "Failed probes",
+      "type": "stat"
     },
     {
-      "id": 105,
-      "type": "stat",
-      "title": "Nearest TLS expiry",
-      "description": "Days until the earliest monitored certificate expires.",
       "datasource": {
         "type": "prometheus",
         "uid": "mimir"
       },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 16,
-        "y": 4
-      },
+      "description": "Days until the earliest monitored certificate expires.",
       "fieldConfig": {
         "defaults": {
-          "unit": "d",
           "color": {
             "mode": "thresholds"
           },
@@ -356,10 +346,18 @@
                 "value": 90
               }
             ]
-          }
+          },
+          "unit": "d"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 16,
+        "y": 4
+      },
+      "id": 105,
       "options": {
         "colorMode": "value",
         "graphMode": "area",
@@ -374,31 +372,37 @@
       },
       "targets": [
         {
-          "refId": "A",
-          "expr": "min(probe_ssl_earliest_cert_expiry - time()) / 86400"
+          "expr": "min(probe_ssl_earliest_cert_expiry - time()) / 86400",
+          "refId": "A"
         }
-      ]
+      ],
+      "title": "Nearest TLS expiry",
+      "type": "stat"
     },
     {
-      "id": 106,
-      "type": "table",
-      "title": "Target health",
-      "description": "Per-target scrape and blackbox status.",
       "datasource": {
         "type": "prometheus",
         "uid": "mimir"
       },
-      "gridPos": {
-        "h": 8,
-        "w": 8,
-        "x": 0,
-        "y": 8
-      },
+      "description": "Per-target scrape and blackbox status.",
       "fieldConfig": {
         "defaults": {
           "color": {
             "mode": "thresholds"
           },
+          "mappings": [
+            {
+              "options": {
+                "0": {
+                  "text": "DOWN"
+                },
+                "1": {
+                  "text": "UP"
+                }
+              },
+              "type": "value"
+            }
+          ],
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -410,59 +414,66 @@
                 "value": 1
               }
             ]
-          },
-          "mappings": [
-            {
-              "type": "value",
-              "options": {
-                "0": {
-                  "text": "DOWN"
-                },
-                "1": {
-                  "text": "UP"
-                }
-              }
-            }
-          ]
+          }
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 8
+      },
+      "id": 106,
       "options": {
-        "showHeader": true,
         "cellHeight": "sm",
         "footer": {
           "show": false
         },
+        "showHeader": true,
         "sortBy": [
           {
-            "displayName": "Status",
-            "desc": false
+            "desc": false,
+            "displayName": "Status"
           }
         ]
       },
       "targets": [
         {
-          "refId": "A",
           "expr": "up",
           "format": "table",
-          "instant": true
+          "instant": true,
+          "refId": "A"
         },
         {
-          "refId": "B",
           "expr": "probe_success",
           "format": "table",
-          "instant": true
+          "instant": true,
+          "refId": "B"
         }
-      ]
+      ],
+      "title": "Target health",
+      "type": "table"
     },
     {
-      "id": 107,
-      "type": "timeseries",
-      "title": "External latency",
-      "description": "Blackbox probe duration for monitored external targets.",
       "datasource": {
         "type": "prometheus",
         "uid": "mimir"
+      },
+      "description": "Blackbox probe duration for monitored external targets.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 15,
+            "lineWidth": 2,
+            "showPoints": "never"
+          },
+          "unit": "s"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 8,
@@ -470,20 +481,7 @@
         "x": 8,
         "y": 8
       },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "s",
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "fillOpacity": 15,
-            "lineWidth": 2,
-            "showPoints": "never"
-          }
-        },
-        "overrides": []
-      },
+      "id": 107,
       "options": {
         "legend": {
           "displayMode": "table",
@@ -497,20 +495,33 @@
       },
       "targets": [
         {
-          "refId": "A",
           "expr": "probe_duration_seconds",
-          "legendFormat": "{{instance}}"
+          "legendFormat": "{{instance}}",
+          "refId": "A"
         }
-      ]
+      ],
+      "title": "External latency",
+      "type": "timeseries"
     },
     {
-      "id": 108,
-      "type": "timeseries",
-      "title": "Service activity",
-      "description": "Request and database transaction rates across hosts.",
       "datasource": {
         "type": "prometheus",
         "uid": "mimir"
+      },
+      "description": "Request and database transaction rates across hosts.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 15,
+            "lineWidth": 2,
+            "showPoints": "never"
+          },
+          "unit": "reqps"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 8,
@@ -518,20 +529,7 @@
         "x": 16,
         "y": 8
       },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "reqps",
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "fillOpacity": 15,
-            "lineWidth": 2,
-            "showPoints": "never"
-          }
-        },
-        "overrides": []
-      },
+      "id": 108,
       "options": {
         "legend": {
           "displayMode": "table",
@@ -545,21 +543,20 @@
       },
       "targets": [
         {
-          "refId": "A",
           "expr": "rate(nginx_http_requests_total[5m])",
-          "legendFormat": "NGINX {{hostname}}"
+          "legendFormat": "NGINX {{hostname}}",
+          "refId": "A"
         },
         {
-          "refId": "B",
           "expr": "rate(pg_stat_database_xact_commit[5m])",
-          "legendFormat": "PostgreSQL {{hostname}}/{{datname}}"
+          "legendFormat": "PostgreSQL {{hostname}}/{{datname}}",
+          "refId": "B"
         }
-      ]
+      ],
+      "title": "Service activity",
+      "type": "timeseries"
     },
     {
-      "id": 109,
-      "type": "row",
-      "title": "Capacity and Signals",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -567,27 +564,18 @@
         "x": 0,
         "y": 16
       },
-      "panels": []
+      "id": 109,
+      "panels": [],
+      "title": "Capacity and Signals",
+      "type": "row"
     },
     {
-      "id": 110,
-      "type": "timeseries",
-      "title": "Memory utilization",
       "datasource": {
         "type": "prometheus",
         "uid": "mimir"
       },
-      "gridPos": {
-        "h": 7,
-        "w": 8,
-        "x": 0,
-        "y": 17
-      },
       "fieldConfig": {
         "defaults": {
-          "unit": "percent",
-          "min": 0,
-          "max": 100,
           "color": {
             "mode": "palette-classic"
           },
@@ -595,10 +583,20 @@
             "fillOpacity": 20,
             "lineWidth": 2,
             "showPoints": "never"
-          }
+          },
+          "max": 100,
+          "min": 0,
+          "unit": "percent"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 0,
+        "y": 17
+      },
+      "id": 110,
       "options": {
         "legend": {
           "displayMode": "table",
@@ -612,19 +610,34 @@
       },
       "targets": [
         {
-          "refId": "A",
           "expr": "100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes)",
-          "legendFormat": "{{hostname}}"
+          "legendFormat": "{{hostname}}",
+          "refId": "A"
         }
-      ]
+      ],
+      "title": "Memory utilization",
+      "type": "timeseries"
     },
     {
-      "id": 111,
-      "type": "timeseries",
-      "title": "Filesystem utilization",
       "datasource": {
         "type": "prometheus",
         "uid": "mimir"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 20,
+            "lineWidth": 2,
+            "showPoints": "never"
+          },
+          "max": 100,
+          "min": 0,
+          "unit": "percent"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 7,
@@ -632,22 +645,7 @@
         "x": 8,
         "y": 17
       },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "percent",
-          "min": 0,
-          "max": 100,
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "fillOpacity": 20,
-            "lineWidth": 2,
-            "showPoints": "never"
-          }
-        },
-        "overrides": []
-      },
+      "id": 111,
       "options": {
         "legend": {
           "displayMode": "table",
@@ -661,30 +659,22 @@
       },
       "targets": [
         {
-          "refId": "A",
           "expr": "100 * ((node_filesystem_size_bytes - node_filesystem_avail_bytes) / node_filesystem_size_bytes) and on(hostname,mountpoint) node_filesystem_size_bytes{mountpoint=\"/\",fstype!=\"rootfs\"}",
-          "legendFormat": "{{hostname}} {{mountpoint}}"
+          "legendFormat": "{{hostname}} {{mountpoint}}",
+          "refId": "A"
         }
-      ]
+      ],
+      "title": "Filesystem utilization",
+      "type": "timeseries"
     },
     {
-      "id": 112,
-      "type": "timeseries",
-      "title": "Host pressure",
-      "description": "CPU, IO, and memory pressure rates. The retained device overview below contains the detailed per-host views and logs.",
       "datasource": {
         "type": "prometheus",
         "uid": "mimir"
       },
-      "gridPos": {
-        "h": 7,
-        "w": 8,
-        "x": 16,
-        "y": 17
-      },
+      "description": "CPU, IO, and memory pressure rates. The retained device overview below contains the detailed per-host views and logs.",
       "fieldConfig": {
         "defaults": {
-          "unit": "s",
           "color": {
             "mode": "palette-classic"
           },
@@ -692,10 +682,18 @@
             "fillOpacity": 15,
             "lineWidth": 2,
             "showPoints": "never"
-          }
+          },
+          "unit": "s"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 7,
+        "w": 8,
+        "x": 16,
+        "y": 17
+      },
+      "id": 112,
       "options": {
         "legend": {
           "displayMode": "table",
@@ -709,26 +707,25 @@
       },
       "targets": [
         {
-          "refId": "A",
           "expr": "rate(node_pressure_cpu_waiting_seconds_total[5m])",
-          "legendFormat": "CPU {{hostname}}"
+          "legendFormat": "CPU {{hostname}}",
+          "refId": "A"
         },
         {
-          "refId": "B",
           "expr": "rate(node_pressure_io_waiting_seconds_total[5m])",
-          "legendFormat": "IO {{hostname}}"
+          "legendFormat": "IO {{hostname}}",
+          "refId": "B"
         },
         {
-          "refId": "C",
           "expr": "rate(node_pressure_memory_waiting_seconds_total[5m])",
-          "legendFormat": "Memory {{hostname}}"
+          "legendFormat": "Memory {{hostname}}",
+          "refId": "C"
         }
-      ]
+      ],
+      "title": "Host pressure",
+      "type": "timeseries"
     },
     {
-      "id": 120,
-      "type": "row",
-      "title": "Mesh Control Planes",
       "collapsed": false,
       "gridPos": {
         "h": 1,
@@ -736,31 +733,24 @@
         "x": 0,
         "y": 25
       },
-      "panels": []
+      "id": 120,
+      "panels": [],
+      "title": "Mesh Control Planes",
+      "type": "row"
     },
     {
-      "id": 121,
-      "type": "stat",
-      "title": "Mesh services",
-      "description": "Headscale and NetBird management, signal, and relay scrape health.",
       "datasource": {
         "type": "prometheus",
         "uid": "mimir"
       },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 0,
-        "y": 26
-      },
+      "description": "Headscale and NetBird management, signal, and relay scrape health.",
       "fieldConfig": {
         "defaults": {
-          "unit": "percent",
-          "min": 0,
-          "max": 100,
           "color": {
             "mode": "thresholds"
           },
+          "max": 100,
+          "min": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
@@ -776,10 +766,18 @@
                 "value": 100
               }
             ]
-          }
+          },
+          "unit": "percent"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 26
+      },
+      "id": 121,
       "options": {
         "colorMode": "background",
         "graphMode": "area",
@@ -794,29 +792,21 @@
       },
       "targets": [
         {
-          "refId": "A",
-          "expr": "100 * avg(up{job=~\"headscale|netbird_management|netbird_signal|netbird_relay\"})"
+          "expr": "100 * avg(up{job=~\"headscale|netbird_management|netbird_signal|netbird_relay\"})",
+          "refId": "A"
         }
-      ]
+      ],
+      "title": "Mesh services",
+      "type": "stat"
     },
     {
-      "id": 122,
-      "type": "stat",
-      "title": "Headscale nodes",
-      "description": "Nodes currently tracked by Headscale.",
       "datasource": {
         "type": "prometheus",
         "uid": "mimir"
       },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 4,
-        "y": 26
-      },
+      "description": "Nodes currently tracked by Headscale.",
       "fieldConfig": {
         "defaults": {
-          "unit": "none",
           "color": {
             "mode": "thresholds"
           },
@@ -827,10 +817,18 @@
                 "color": "green"
               }
             ]
-          }
+          },
+          "unit": "none"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 4,
+        "y": 26
+      },
+      "id": 122,
       "options": {
         "colorMode": "value",
         "graphMode": "area",
@@ -845,29 +843,21 @@
       },
       "targets": [
         {
-          "refId": "A",
-          "expr": "headscale_nodestore_nodes"
+          "expr": "headscale_nodestore_nodes",
+          "refId": "A"
         }
-      ]
+      ],
+      "title": "Headscale nodes",
+      "type": "stat"
     },
     {
-      "id": 123,
-      "type": "stat",
-      "title": "Headscale queue",
-      "description": "Headscale datastore queue depth; non-zero values indicate pending work.",
       "datasource": {
         "type": "prometheus",
         "uid": "mimir"
       },
-      "gridPos": {
-        "h": 4,
-        "w": 4,
-        "x": 8,
-        "y": 26
-      },
+      "description": "Headscale datastore queue depth; non-zero values indicate pending work.",
       "fieldConfig": {
         "defaults": {
-          "unit": "none",
           "color": {
             "mode": "thresholds"
           },
@@ -886,10 +876,18 @@
                 "value": 10
               }
             ]
-          }
+          },
+          "unit": "none"
         },
         "overrides": []
       },
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 8,
+        "y": 26
+      },
+      "id": 123,
       "options": {
         "colorMode": "background",
         "graphMode": "area",
@@ -904,19 +902,35 @@
       },
       "targets": [
         {
-          "refId": "A",
-          "expr": "headscale_nodestore_queue_depth"
+          "expr": "headscale_nodestore_queue_depth",
+          "refId": "A"
         }
-      ]
+      ],
+      "title": "Headscale queue",
+      "type": "stat"
     },
     {
-      "id": 124,
-      "type": "stat",
-      "title": "NetBird streams",
-      "description": "Connected NetBird management streams.",
       "datasource": {
         "type": "prometheus",
         "uid": "mimir"
+      },
+      "description": "Connected NetBird management streams.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 4,
@@ -924,23 +938,7 @@
         "x": 12,
         "y": 26
       },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green"
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
+      "id": 124,
       "options": {
         "colorMode": "value",
         "graphMode": "area",
@@ -955,19 +953,35 @@
       },
       "targets": [
         {
-          "refId": "A",
-          "expr": "management_grpc_connected_streams_ratio"
+          "expr": "management_grpc_connected_streams_ratio",
+          "refId": "A"
         }
-      ]
+      ],
+      "title": "NetBird streams",
+      "type": "stat"
     },
     {
-      "id": 125,
-      "type": "stat",
-      "title": "NetBird relay peers",
-      "description": "Peers currently known to the NetBird relay, by transport.",
       "datasource": {
         "type": "prometheus",
         "uid": "mimir"
+      },
+      "description": "Peers currently known to the NetBird relay, by transport.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 4,
@@ -975,23 +989,7 @@
         "x": 16,
         "y": 26
       },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green"
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
+      "id": 125,
       "options": {
         "colorMode": "value",
         "graphMode": "area",
@@ -1006,19 +1004,32 @@
       },
       "targets": [
         {
-          "refId": "A",
-          "expr": "sum(relay_peers)"
+          "expr": "sum(relay_peers)",
+          "refId": "A"
         }
-      ]
+      ],
+      "title": "NetBird relay peers",
+      "type": "stat"
     },
     {
-      "id": 126,
-      "type": "timeseries",
-      "title": "Headscale map responses",
-      "description": "Headscale control-plane map response activity by result type.",
       "datasource": {
         "type": "prometheus",
         "uid": "mimir"
+      },
+      "description": "Headscale control-plane map response activity by result type.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 15,
+            "lineWidth": 2,
+            "showPoints": "never"
+          },
+          "unit": "reqps"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 7,
@@ -1026,20 +1037,7 @@
         "x": 0,
         "y": 30
       },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "reqps",
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "fillOpacity": 15,
-            "lineWidth": 2,
-            "showPoints": "never"
-          }
-        },
-        "overrides": []
-      },
+      "id": 126,
       "options": {
         "legend": {
           "displayMode": "table",
@@ -1053,20 +1051,33 @@
       },
       "targets": [
         {
-          "refId": "A",
           "expr": "sum by (response_type) (rate(headscale_mapresponse_generated_total[5m]))",
-          "legendFormat": "{{response_type}}"
+          "legendFormat": "{{response_type}}",
+          "refId": "A"
         }
-      ]
+      ],
+      "title": "Headscale map responses",
+      "type": "timeseries"
     },
     {
-      "id": 127,
-      "type": "timeseries",
-      "title": "NetBird management activity",
-      "description": "HTTP and gRPC control-plane activity.",
       "datasource": {
         "type": "prometheus",
         "uid": "mimir"
+      },
+      "description": "HTTP and gRPC control-plane activity.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 15,
+            "lineWidth": 2,
+            "showPoints": "never"
+          },
+          "unit": "reqps"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 7,
@@ -1074,20 +1085,7 @@
         "x": 8,
         "y": 30
       },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "reqps",
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "fillOpacity": 15,
-            "lineWidth": 2,
-            "showPoints": "never"
-          }
-        },
-        "overrides": []
-      },
+      "id": 127,
       "options": {
         "legend": {
           "displayMode": "table",
@@ -1101,30 +1099,43 @@
       },
       "targets": [
         {
-          "refId": "A",
           "expr": "rate(management_http_response_counter_total[5m])",
-          "legendFormat": "HTTP {{code}}"
+          "legendFormat": "HTTP {{code}}",
+          "refId": "A"
         },
         {
-          "refId": "B",
           "expr": "rate(management_grpc_sync_request_counter_total[5m])",
-          "legendFormat": "gRPC sync"
+          "legendFormat": "gRPC sync",
+          "refId": "B"
         },
         {
-          "refId": "C",
           "expr": "rate(management_grpc_login_request_counter_total[5m])",
-          "legendFormat": "gRPC login"
+          "legendFormat": "gRPC login",
+          "refId": "C"
         }
-      ]
+      ],
+      "title": "NetBird management activity",
+      "type": "timeseries"
     },
     {
-      "id": 128,
-      "type": "timeseries",
-      "title": "NetBird relay peers",
-      "description": "Active and idle relay peers by transport.",
       "datasource": {
         "type": "prometheus",
         "uid": "mimir"
+      },
+      "description": "Active and idle relay peers by transport.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "fillOpacity": 15,
+            "lineWidth": 2,
+            "showPoints": "never"
+          },
+          "unit": "none"
+        },
+        "overrides": []
       },
       "gridPos": {
         "h": 7,
@@ -1132,20 +1143,7 @@
         "x": 16,
         "y": 30
       },
-      "fieldConfig": {
-        "defaults": {
-          "unit": "none",
-          "color": {
-            "mode": "palette-classic"
-          },
-          "custom": {
-            "fillOpacity": 15,
-            "lineWidth": 2,
-            "showPoints": "never"
-          }
-        },
-        "overrides": []
-      },
+      "id": 128,
       "options": {
         "legend": {
           "displayMode": "table",
@@ -1159,21 +1157,23 @@
       },
       "targets": [
         {
-          "refId": "A",
           "expr": "relay_peers",
-          "legendFormat": "{{transport}} peers"
+          "legendFormat": "{{transport}} peers",
+          "refId": "A"
         },
         {
-          "refId": "B",
           "expr": "relay_peers_active",
-          "legendFormat": "active"
+          "legendFormat": "active",
+          "refId": "B"
         },
         {
-          "refId": "C",
           "expr": "relay_peers_idle",
-          "legendFormat": "idle"
+          "legendFormat": "idle",
+          "refId": "C"
         }
-      ]
+      ],
+      "title": "NetBird relay peers",
+      "type": "timeseries"
     },
     {
       "collapsed": true,

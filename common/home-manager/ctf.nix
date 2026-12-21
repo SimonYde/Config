@@ -15,9 +15,11 @@ in
   config = {
     home.packages = with pkgs; [
 
-      (cutter.withPlugins (plugins: with plugins; [
-        rz-ghidra
-      ]))
+      (cutter.withPlugins (
+        plugins: with plugins; [
+          rz-ghidra
+        ]
+      ))
 
     ];
 

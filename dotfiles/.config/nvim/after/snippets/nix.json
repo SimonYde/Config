@@ -1,14 +1,20 @@
 {
-    "module file defaults": {
-        "prefix": "mod",
-        "body": ["{ $1... }:\n$2\n{\n  $0\n}"]
-    },
-    "shell.nix": {
-        "prefix": "shell",
-        "body": ["let\n  pkgs = import <nixpkgs> {};\nin\npkgs.mkShell {\n  buildInputs = with pkgs; [$1];\n}"]
-    },
-    "multi-line comment": {
-        "prefix": "comment",
-        "body": ["/*\n$0\n*/"]
-    }
+  "module file defaults": {
+    "body": [
+      "{ $1... }:\n$2\n{\n  $0\n}"
+    ],
+    "prefix": "mod"
+  },
+  "multi-line comment": {
+    "body": [
+      "/*\n$0\n*/"
+    ],
+    "prefix": "comment"
+  },
+  "shell.nix": {
+    "body": [
+      "let\n  pkgs = import <nixpkgs> {};\nin\npkgs.mkShell {\n  buildInputs = with pkgs; [$1];\n}"
+    ],
+    "prefix": "shell"
+  }
 }

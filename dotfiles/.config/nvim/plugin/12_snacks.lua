@@ -12,9 +12,7 @@ Config.now(function()
         image = {
             resolve = function(path, src)
                 local ok, api = pcall(require, 'obsidian.api')
-                if ok and api.path_is_note(path) then
-                    return api.resolve_image_path(src)
-                end
+                if ok and api.path_is_note(path) then return api.resolve_image_path(src) end
             end,
             doc = { enabled = false },
             math = { enabled = false },

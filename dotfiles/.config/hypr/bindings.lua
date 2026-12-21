@@ -18,9 +18,12 @@ hl.bind('SUPER + W', hl.dsp.exec_cmd('dms ipc call hypr toggleOverview'))
 hl.bind('SUPER + escape', hl.dsp.exec_cmd('dms ipc call powermenu toggle'))
 
 -- Screenshots
-hl.bind('SUPER + SHIFT + S', hl.dsp.exec_cmd(uwsm .. 'hyprshot --clipboard-only -m region'))
-hl.bind('Print', hl.dsp.exec_cmd(uwsm .. 'hyprshot -m output -z'))
-hl.bind('SHIFT + Print', hl.dsp.exec_cmd(uwsm .. 'hyprshot -m region'))
+hl.bind('SUPER + SHIFT + S', hl.dsp.exec_cmd('dms screenshot --no-file'))
+hl.bind('Print', hl.dsp.exec_cmd('dms screenshot full'))
+hl.bind('SHIFT + Print', hl.dsp.exec_cmd('dms screenshot'))
+
+-- Color picker
+hl.bind('SUPER + SHIFT + P', hl.dsp.exec_cmd('dms color pick -a'))
 
 hl.bind(
     'XF86AudioMedia',

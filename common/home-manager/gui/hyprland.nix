@@ -11,14 +11,8 @@ in
 {
   config = {
     home.packages = with pkgs; [
-      wl-clipboard # clipboard manager
-      hyprpicker # color picker
       hyprpwcenter # audio graph
     ];
-
-    programs = {
-      hyprshot.enable = true;
-    };
 
     services = {
       hypridle.enable = true;

@@ -33,7 +33,7 @@ in
       };
 
       nvidia-container-toolkit.enable = false;
-        # config.virtualisation.docker.enable || config.virtualisation.podman.enable;
+      # config.virtualisation.docker.enable || config.virtualisation.podman.enable;
 
       graphics = {
         enable = true;

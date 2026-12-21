@@ -1,10 +1,14 @@
 {
-    "shell.nix": {
-        "prefix": "safety",
-        "body": ["// SAFETY: $0"]
-    },
-    "multi-line comment": {
-        "prefix": "comment",
-        "body": ["/*\n$0\n*/"]
-    }
+  "multi-line comment": {
+    "body": [
+      "/*\n$0\n*/"
+    ],
+    "prefix": "comment"
+  },
+  "shell.nix": {
+    "body": [
+      "// SAFETY: $0"
+    ],
+    "prefix": "safety"
+  }
 }

@@ -6,7 +6,7 @@
   ...
 }:
 let
-  inherit (lib) mkDefault;
+  inherit (lib) mkDefault mkOverride;
 in
 {
 
@@ -76,7 +76,7 @@ in
 
     networkmanager = {
       enable = true;
-      plugins = lib.mkOverride 99 [ ];
+      plugins = mkOverride 99 [ ];
       wifi.macAddress = "random";
       connectionConfig."connection.mdns" = 2; # enabled
     };
@@ -124,7 +124,7 @@ in
           if (action.id == "org.freedesktop.systemd1.manage-units" &&
               subject.user == "${username}" &&
               action.lookup("verb") == "start" &&
-              unit && (unit.indexOf("specialisation-switch@") === 0 || unit.indexOf("kanata-") === 0)) {
+              unit && (unit.indexOf("specialisation-switch@") === 0)) {
             return polkit.Result.YES;
           }
         });

@@ -61,6 +61,10 @@
 
   programs = {
     hyprland.enable = true;
+    moonlight-qt = {
+      enable = true;
+      capSysNice = true;
+    };
     partition-manager.enable = true;
     virt-manager.enable = true;
   };
@@ -189,7 +193,7 @@
 
   security.polkit.enablePkexecWrapper = true;
 
-  systemd.services.kanata-home-row-mods.wantedBy = lib.mkForce [];
+  systemd.services.kanata-home-row-mods.wantedBy = lib.mkForce [ ];
 
   # Filesystems
   fileSystems = {

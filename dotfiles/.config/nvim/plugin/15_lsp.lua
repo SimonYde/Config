@@ -6,9 +6,7 @@ Config.now_if_args(function()
 
     -- strip capability before finalizing the client so Neovim never creates a token highlighter in the first place.
     vim.lsp.config('*', {
-        on_init = function(client)
-            client.server_capabilities.semanticTokensProvider = nil
-        end,
+        on_init = function(client) client.server_capabilities.semanticTokensProvider = nil end,
     })
 
     vim.lsp.config('harper_ls', {
@@ -63,7 +61,7 @@ Config.now_if_args(function()
         -- settings = { exportPdf = 'onSave' }, -- `onType`, `onSave` or `never`.
         on_attach = function(client, bufnr)
             local is_wsl = vim.env.WSLPATH ~= nil
-            local open_cmd = is_wsl and "wsl-open" or "xdg-open"
+            local open_cmd = is_wsl and 'wsl-open' or 'xdg-open'
 
             local nmap = function(keys, cmd, desc) Keymap.nmap(keys, cmd, desc, { buffer = bufnr }) end
 

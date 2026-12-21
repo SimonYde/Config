@@ -40,11 +40,57 @@ inputs: [
       inherit (inputs.typst-languagetool.packages.${system}) typst-languagetool-lsp;
 
       grawlix = inputs.grawlix.packages.${system}.default;
+
+      comma = prev.comma.override {
+        nix = inputs.lix.packages.${system}.default;
+      };
+
+      nixpkgs-review = prev.nixpkgs-review.override {
+        nix = inputs.lix.packages.${system}.default;
+        # FIXME: ugly hack
+        nix-eval-jobs = inputs.lix.packages.${final.stdenv.hostPlatform.system}.nix-eval-jobs;
+      };
+
+      nix-direnv = prev.nix-direnv.override {
+        nix = inputs.lix.packages.${system}.default;
+      };
+
+      nix-init = prev.nix-init.override {
+        nix = inputs.lix.packages.${system}.default;
+      };
+
+      nix-update = prev.nix-update.override {
+        nix = inputs.lix.packages.${system}.default;
+      };
+
+      nurl = prev.nurl.override {
+        nix = inputs.lix.packages.${system}.default;
+      };
+
       agenix = inputs.agenix.packages.${system}.default.override {
+        nix = inputs.lix.packages.${system}.default;
         ageBin = prev.lib.getExe final.rage;
       };
       audiobook-dl = inputs.audiobook-dl.packages.${system}.default;
       etilbudsavis-cli = inputs.etilbudsavis-cli.packages.${system}.default;
+
+      rbw = prev.rbw.overrideAttrs (
+        finalAttrs: _: {
+          pname = "rbw-ng";
+          version = "1.22.1";
+          src = final.fetchFromGitHub {
+            owner = "TimotheFCN";
+            repo = "rbw-ng";
+            tag = finalAttrs.version;
+            hash = "sha256-5MQ+bl6aQHA0xfamGltw5EfbsWvGiujghzwaXB/CL+g=";
+          };
+
+          cargoDeps = final.rustPlatform.fetchCargoVendor {
+            inherit (finalAttrs) pname version src;
+            hash = "sha256-75uq2rCWeu8wk7l6cijpPftMX7e+iLg4cql+jlZGw0s=";
+          };
+        }
+      );
 
       adguard-exporter = final.buildGoModule {
         pname = "adguard-exporter";

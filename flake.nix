@@ -233,8 +233,11 @@
     };
 
     grawlix = {
-      url = "github:SimonYde/grawlix.nix";
-      inputs.nixpkgs.follows = "nixpkgs";
+      url = "git+https://codeberg.org/SimonYde/grawlix.nix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-utils.follows = "flake-utils";
+      };
     };
 
     audiobook-dl = {

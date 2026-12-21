@@ -1,22 +1,32 @@
 {
-    "idea callout": {
-        "prefix": "idea",
-        "body": ["> [!idea]$1\n> $0"]
-    },
-    "definition callout": {
-        "prefix": "def",
-        "body": ["> [!definition]$1\n> $0"]
-    },
-    "lemma callout": {
-        "prefix": "lemma",
-        "body": ["> [!lemma]$1\n> $0"]
-    },
-    "callout": {
-        "prefix": "callout",
-        "body": ["> [!${1|idea,lemma,theorem,definition,warning,example,success|}]$2\n> $0"]
-    },
-    "theorem callout": {
-        "prefix": "theo",
-        "body": ["> [!theorem]$1\n> $0"]
-    }
+  "callout": {
+    "body": [
+      "> [!${1|idea,lemma,theorem,definition,warning,example,success|}]$2\n> $0"
+    ],
+    "prefix": "callout"
+  },
+  "definition callout": {
+    "body": [
+      "> [!definition]$1\n> $0"
+    ],
+    "prefix": "def"
+  },
+  "idea callout": {
+    "body": [
+      "> [!idea]$1\n> $0"
+    ],
+    "prefix": "idea"
+  },
+  "lemma callout": {
+    "body": [
+      "> [!lemma]$1\n> $0"
+    ],
+    "prefix": "lemma"
+  },
+  "theorem callout": {
+    "body": [
+      "> [!theorem]$1\n> $0"
+    ],
+    "prefix": "theo"
+  }
 }

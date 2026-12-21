@@ -62,6 +62,7 @@ in
       baseDomain = "tmcs.dk";
       authDomain = "auth.simonyde.com";
       internalDomain = "i.simonyde.com";
+      wanInterface = "eno1";
     };
 
     zfs.enable = true;
@@ -143,17 +144,6 @@ in
     nextcloud.enable = true;
     samba.enable = true;
     syncthing.enable = true;
-
-    networkd-dispatcher = {
-      enable = true;
-      rules.tailscale-perf = {
-        onState = [ "routable" ];
-        script = ''
-          #!${pkgs.runtimeShell}
-          ${lib.getExe pkgs.ethtool} -K eno1 rx-udp-gro-forwarding on rx-gro-list off
-        '';
-      };
-    };
 
     wireguard-netns =
       let

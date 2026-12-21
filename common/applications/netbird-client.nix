@@ -7,27 +7,23 @@ in
   services = {
     resolved.enable = true;
 
-    netbird = {
-      # useRoutingFeatures = "server";
+    netbird.clients.default = {
+      name = "netbird";
+      interface = "nb0";
+      port = 51823;
 
-      clients.default = {
-        name = "netbird";
-        interface = "nb0";
-        port = 51823;
-
-        # systemd-resolved already owns port 53; keep NetBird's resolver on its fallback port and tell resolved where to send NetBird queries.
-        dns-resolver = {
-          address = "127.0.0.1";
-          port = 5053;
-        };
-
-        # `netbird login` treats a "console"-only NB_LOG_FILE as "no daemon" and
-        # runs its foreground path, which ignores --management-url and falls back
-        # to the hosted NetBird management/IdP. Adding a real log file keeps the
-        # CLI talking to the daemon, where the flag is honored and persisted.
-        environment.NB_LOG_FILE = "console,${config.services.netbird.clients.default.dir.state}/client.log";
-        environment.NB_ENABLE_PQ_MLKEM = "true";
+      # systemd-resolved already owns port 53; keep NetBird's resolver on its fallback port and tell resolved where to send NetBird queries.
+      dns-resolver = {
+        address = "127.0.0.1";
+        port = 5053;
       };
+
+      # `netbird login` treats a "console"-only NB_LOG_FILE as "no daemon" and
+      # runs its foreground path, which ignores --management-url and falls back
+      # to the hosted NetBird management/IdP. Adding a real log file keeps the
+      # CLI talking to the daemon, where the flag is honored and persisted.
+      environment.NB_LOG_FILE = "console,${config.services.netbird.clients.default.dir.state}/client.log";
+      environment.NB_ENABLE_PQ_MLKEM = "true";
     };
   };
 
@@ -37,12 +33,7 @@ in
   systemd = {
     network.wait-online.ignoredInterfaces = [ netbirdInterface ];
 
-    services.netbird = {
-      after = [ "tailscaled.service" ];
-
-      # debug hanging connections maybe
-      environment.NB_WG_DEBUG = "true";
-    };
+    services.netbird.after = [ "tailscaled.service" ];
   };
 
   networking = {

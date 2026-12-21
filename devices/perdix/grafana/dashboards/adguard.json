@@ -20,6 +20,7 @@
   "description": "This is a AdGuard Home dashboard when using the https://github.com/henrywhitaker3/adguard-exporter Prometheus exporter",
   "editable": true,
   "fiscalYearStartMonth": 0,
+  "gnetId": 20799,
   "graphTooltip": 0,
   "id": null,
   "links": [],
@@ -1718,6 +1719,5 @@
   "title": "AdGuard Home Exporter",
   "uid": "AdGuard-Home-Exporter",
   "version": 9,
-  "weekStart": "",
-  "gnetId": 20799
+  "weekStart": ""
 }

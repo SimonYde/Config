@@ -26,7 +26,10 @@ in
 
   # Personal configurations
   syde = {
-    server.baseDomain = "simonyde.com";
+    server = {
+      baseDomain = "simonyde.com";
+      wanInterface = "eno1";
+    };
 
     email = {
       enable = true;
@@ -84,7 +87,6 @@ in
   };
 
   hardware.enableRedistributableFirmware = true;
-  hardware.nvidia.package = lib.mkForce config.boot.kernelPackages.nvidiaPackages.stable;
 
   services = {
     adguardhome.enable = true;
@@ -100,17 +102,6 @@ in
     syncthing.enable = true;
     fstrim.enable = true;
     postgresql.package = lib.mkForce pkgs.postgresql_18;
-
-    networkd-dispatcher = {
-      enable = true;
-      rules.tailscale-perf = {
-        onState = [ "routable" ];
-        script = ''
-          #!${pkgs.runtimeShell}
-          ${lib.getExe pkgs.ethtool} -K eno1 rx-udp-gro-forwarding on rx-gro-list off
-        '';
-      };
-    };
 
     qbittorrent.enable = true;
     wireguard-netns =

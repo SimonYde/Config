@@ -31,10 +31,6 @@ in
     };
 
     home-manager.users.${username} = {
-      home.packages = with pkgs; [
-        wl-clipboard # clipboard manager
-      ];
-
       syde.gui.file-manager = {
         name = mkDefault "com.system76.CosmicFiles";
         package = mkDefault pkgs.cosmic-files;

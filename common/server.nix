@@ -1,6 +1,7 @@
 {
   lib,
   config,
+  pkgs,
   ...
 }:
 let
@@ -35,6 +36,14 @@ in
         base domain name used for routing internal services, such as over netbird or tailscale.
       '';
       example = "i.example.com";
+    };
+
+    wanInterface = mkOption {
+      type = types.str;
+      description = ''
+        the name of the interface used for WAN connectivity.
+      '';
+      example = "eno1";
     };
 
     addrs = {
@@ -131,6 +140,16 @@ in
     };
 
     services.tailscale.enable = true;
+    services.networkd-dispatcher = {
+      enable = true;
+      rules.tailscale-perf = {
+        onState = [ "routable" ];
+        script = ''
+          #!${pkgs.runtimeShell}
+          ${lib.getExe pkgs.ethtool} -K ${cfg.wanInterface} rx-udp-gro-forwarding on rx-gro-list off
+        '';
+      };
+    };
 
     systemd.services.alloy.environment.ALLOY_NODE_KIND = "server";
   };

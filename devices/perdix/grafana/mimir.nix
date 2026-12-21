@@ -1,7 +1,8 @@
 {
   config,
   pkgs,
-  lib, inputs,
+  lib,
+  inputs,
   ...
 }:
 let
@@ -31,7 +32,8 @@ in
     groups.mimir = { };
   };
 
-  age.secrets."grafana/mimir-alertmanager-config".file = "${inputs.secrets}/grafana/mimir-alertmanager-config.age";
+  age.secrets."grafana/mimir-alertmanager-config".file =
+    "${inputs.secrets}/grafana/mimir-alertmanager-config.age";
 
   services = {
     mimir = {

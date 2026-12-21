@@ -36,7 +36,12 @@ Config.now_if_args(function()
     end
 
     -- Config.create_autocmd('FileType', Config.treesitter.filetypes, autoinstall, 'Autoinstall tree-sitter parser')
-    Config.create_autocmd('FileType', Config.treesitter.filetypes, ts_start, 'Start tree-sitter parser (assuming installed)')
+    Config.create_autocmd(
+        'FileType',
+        Config.treesitter.filetypes,
+        ts_start,
+        'Start tree-sitter parser (assuming installed)'
+    )
 
     -- vim.api.nvim_create_user_command('TSReinstall', function()
     --     local installed = require('nvim-treesitter').get_installed()

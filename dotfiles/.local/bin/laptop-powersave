@@ -3,7 +3,6 @@
 use std/log
 
 const USER_SERVICES = [
-    hyprland-autoname-workspaces.service
     random-wallpaper.timer
 ]
 

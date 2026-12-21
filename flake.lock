@@ -539,39 +539,51 @@
     },
     "grawlix": {
       "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
         "grawlix": "grawlix_2",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1752510396,
-        "narHash": "sha256-rsjB41IyVWJdQpx1LNjgEUAFRaBZRiKTa5wvm1+A31o=",
-        "owner": "SimonYde",
-        "repo": "grawlix.nix",
-        "rev": "9ed8e0b69392e8525d2950a462325333bf1dd16a",
-        "type": "github"
+        "lastModified": 1797976756,
+        "narHash": "sha256-f/qnAY7vxld4vmbv3OS+NfbtHYJykgJsVx0KyY7faHw=",
+        "ref": "refs/heads/master",
+        "rev": "ea11233349eb59631e2cbebbaed3ff8560ad716c",
+        "revCount": 8,
+        "type": "git",
+        "url": "https://codeberg.org/SimonYde/grawlix.nix"
       },
       "original": {
-        "owner": "SimonYde",
-        "repo": "grawlix.nix",
-        "type": "github"
+        "type": "git",
+        "url": "https://codeberg.org/SimonYde/grawlix.nix"
       }
     },
     "grawlix_2": {
-      "flake": false,
+      "inputs": {
+        "flake-utils": [
+          "grawlix",
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "grawlix",
+          "nixpkgs"
+        ]
+      },
       "locked": {
-        "lastModified": 1730307446,
-        "narHash": "sha256-36wro/KHOHDAL7WANyGGMlaYy8HojyKXGigaYFNOnT4=",
-        "owner": "jo1gi",
-        "repo": "grawlix",
-        "rev": "32daf9210655c34d1232c3818d5d0becf0edb8dc",
-        "type": "github"
+        "lastModified": 1796837554,
+        "narHash": "sha256-81IEAQvy+NL38CTwcbea50U8Y3Yp6w3LKQ0Rm63GDAA=",
+        "ref": "refs/heads/master",
+        "rev": "ec66263da4f78a7b6bbd47bc70165d5c20fda539",
+        "revCount": 101,
+        "type": "git",
+        "url": "https://codeberg.org/islet/grawlix"
       },
       "original": {
-        "owner": "jo1gi",
-        "repo": "grawlix",
-        "type": "github"
+        "type": "git",
+        "url": "https://codeberg.org/islet/grawlix"
       }
     },
     "home-manager": {

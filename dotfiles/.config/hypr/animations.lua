@@ -1,5 +1,5 @@
-hl.curve("bounce", { type = "spring", mass = 1, stiffness = 50, dampening = 10 })
-hl.curve("slight_bounce", { type = "spring", mass = 1, stiffness = 35, dampening = 10 })
+hl.curve('bounce', { type = 'spring', mass = 1, stiffness = 50, dampening = 10 })
+hl.curve('slight_bounce', { type = 'spring', mass = 1, stiffness = 35, dampening = 10 })
 
 hl.curve('window', { type = 'bezier', points = { { 0.05, 0.9 }, { 0.1, 1.05 } } })
 hl.curve('windowIn', { type = 'bezier', points = { { 0.1, 1.1 }, { 0.1, 1.0 } } })
@@ -12,4 +12,3 @@ hl.animation({ leaf = 'windowsMove', enabled = true, speed = 1.5, bezier = 'wind
 hl.animation({ leaf = 'border', enabled = false })
 hl.animation({ leaf = 'workspaces', enabled = false })
 hl.animation({ leaf = 'fade', enabled = false })
-

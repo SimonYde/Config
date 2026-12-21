@@ -60,6 +60,7 @@ in
         v4 = ipFromCidr netcup.ipv4.cidr;
         v6 = ipFromCidr netcup.ipv6.cidr;
       };
+      wanInterface = "ens3";
     };
 
     acme.enable = true;
@@ -87,35 +88,16 @@ in
 
     syncthing.enable = true;
     postgresql.package = lib.mkForce pkgs.postgresql_18;
-
-    networkd-dispatcher = {
-      enable = true;
-      rules.tailscale-perf = {
-        onState = [ "routable" ];
-        script = ''
-          #!${pkgs.runtimeShell}
-          ${lib.getExe pkgs.ethtool} -K ens3 rx-udp-gro-forwarding on rx-gro-list off
-        '';
-      };
-    };
   };
 
-  systemd = {
-    network.networks.netcup = {
-      address = [
-        netcup.ipv4.cidr
-        netcup.ipv6.cidr
-      ];
-      routes = [
-        { Gateway = netcup.ipv4.gateway; }
-        { Gateway = netcup.ipv6.gateway; }
-      ];
-    };
-
-    # FIXME: stupid bcachefs memory leak (?) nonsense
-    services.drop-caches = {
-      startAt = "daily";
-      script = "${pkgs.procps}/bin/sysctl vm.drop_caches=3";
-    };
+  systemd.network.networks.netcup = {
+    address = [
+      netcup.ipv4.cidr
+      netcup.ipv6.cidr
+    ];
+    routes = [
+      { Gateway = netcup.ipv4.gateway; }
+      { Gateway = netcup.ipv6.gateway; }
+    ];
   };
 }

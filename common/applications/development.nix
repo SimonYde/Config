@@ -67,8 +67,6 @@ in
       SSH_AUTH_SOCK = "/tmp/ssh-agent.socket";
     };
 
-    nix.package = inputs.lix.packages.${pkgs.stdenv.hostPlatform.system}.default;
-
     programs.nix-ld = {
       enable = true;
       libraries =

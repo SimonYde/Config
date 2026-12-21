@@ -38,6 +38,25 @@ in
 
   config = mkMerge [
     {
+      syde.gui = {
+        editor = {
+          name = "neovim";
+          package = config.programs.neovim.finalPackage;
+        };
+        file-manager = {
+          name = "dev.duxlabs.files";
+          package = pkgs.dux-files;
+        };
+        image-viewer = {
+          name = "imv";
+          inherit (config.programs.imv) package;
+        };
+        video-player = {
+          name = "mpv";
+          package = config.programs.mpv.finalPackage;
+        };
+      };
+
       programs = {
         # Terminals
         ghostty.enable = false;
@@ -75,6 +94,7 @@ in
           enable = args ? osConfig && args.osConfig.services.udisks2.enable;
           automount = true;
           notify = true;
+          tray = "never";
         };
       };
 
@@ -92,8 +112,8 @@ in
 
         trashy
 
-        # grawlix
-        # audiobook-dl
+        grawlix
+        audiobook-dl
         etilbudsavis-cli
       ];
 
@@ -175,18 +195,12 @@ in
         packages = [
           pkgs.libnotify
           pkgs.brightnessctl
-          pkgs.playerctl
-          pkgs.pavucontrol
 
           file-manager.package
           terminal.package
-          (mkIf (!config.programs ? ${editor.name} || !config.programs.${editor.name}.enable) editor.package)
-          (mkIf (
-            !config.programs ? ${video-player.name} || !config.programs.${video-player.name}.enable
-          ) video-player.package)
-          (mkIf (
-            !config.programs ? ${image-viewer.name} || !config.programs.${image-viewer.name}.enable
-          ) image-viewer.package)
+          video-player.package
+          editor.package
+          image-viewer.package
         ];
 
         sessionVariables.TERMINAL = terminal.name;
@@ -279,7 +293,6 @@ in
           "floorp"
           "qutebrowser"
         ];
-        default = "floorp";
       };
 
       package = mkPackageOption pkgs browser.name { };
@@ -288,7 +301,6 @@ in
     editor = {
       name = mkOption {
         type = types.str;
-        default = "neovim";
       };
       package = mkPackageOption pkgs editor.name { };
     };
@@ -305,8 +317,8 @@ in
           "nautilus"
           "dolphin"
           "com.system76.CosmicFiles"
+          "dev.duxlabs.files"
         ];
-        default = "pcmanfm";
       };
 
       package = mkPackageOption pkgs file-manager.name { };
@@ -321,7 +333,6 @@ in
           "imv"
           "pqiv"
         ];
-        default = "imv";
       };
 
       package = mkPackageOption pkgs image-viewer.name { };
@@ -345,7 +356,6 @@ in
     video-player = {
       name = mkOption {
         type = types.str;
-        default = "mpv";
       };
 
       package = mkPackageOption pkgs video-player.name { };
