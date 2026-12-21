@@ -167,7 +167,10 @@ in
       root = {
         shell = pkgs.nushell-wrapped;
 
-        openssh.authorizedKeys.keys = [ keys.syde ];
+        openssh.authorizedKeys.keys = [
+          keys.syde
+          keys.syde-pq
+        ];
       };
 
       ${username} = {
@@ -177,7 +180,10 @@ in
         description = "Simon Yde";
         extraGroups = [ "wheel" ];
 
-        openssh.authorizedKeys.keys = [ keys.syde ];
+        openssh.authorizedKeys.keys = [
+          keys.syde
+          keys.syde-pq
+        ];
       };
     };
   };

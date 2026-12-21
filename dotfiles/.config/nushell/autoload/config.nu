@@ -93,6 +93,7 @@ try {
 
         if not (try { ssh-add -l | str contains "stdin" } catch { false }) {
             rbw get 'SSH syde' | ssh-add -
+            rbw get 'SSH syde PQ' | ssh-add -
         }
     }
 }
