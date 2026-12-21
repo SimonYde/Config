@@ -2,19 +2,11 @@
   lib,
   pkgs,
   config,
-  options,
   ...
 }:
 let
-  inherit (lib)
-    getExe
-    mkEnableOption
-    mkPackageOption
-    mkIf
-    mkForce
-    ;
+  inherit (lib) getExe mkForce mkOrder;
   inherit (config.syde.gui) file-manager terminal browser;
-  inherit (config.services) hyprland-autoname-workspaces;
 in
 {
   config = {
@@ -22,28 +14,20 @@ in
       wl-clipboard # clipboard manager
       hyprpicker # color picker
       hyprpwcenter # audio graph
-      hyprshutdown
-
-      nwg-displays # Display settings
     ];
 
     programs = {
       hyprshot.enable = true;
-      walker.enable = true;
-
-      quickshell = {
-        enable = true;
-        package = pkgs.quickshell;
-        systemd.enable = true;
-      };
     };
 
     services = {
-      network-manager-applet.enable = true;
-
       hypridle.enable = true;
-      hyprsunset.enable = true;
-      awww.enable = true;
+      wallpaper = {
+        enable = true;
+        getCommand = "${getExe pkgs.dux-shell} ipc call wallpaper get";
+        setCommand = "${getExe pkgs.dux-shell} ipc call wallpaper set";
+        systemd.target = "dms.service";
+      };
     };
 
     xdg.configFile."hypr/.luarc.json".enable = mkForce false;
@@ -51,9 +35,6 @@ in
     wayland.windowManager.hyprland = {
       enable = true;
       systemd.enable = false;
-
-      plugins = with pkgs.hyprlandPlugins; [ ];
-
       configType = "lua";
 
       settings = {
@@ -67,7 +48,7 @@ in
       };
 
       # NOTE: Delegate other options to a normal Hyprland config.
-      extraConfig = lib.mkOrder 1000 ''
+      extraConfig = mkOrder 1000 ''
         _G.browser = '${getExe browser.package}'
         _G.file_manager = '${getExe file-manager.package}'
         _G.terminal = '${getExe terminal.package}'
@@ -75,105 +56,20 @@ in
       '';
     };
 
-    programs.walker.runAsService = true;
-    programs.walker.config = options.programs.walker.config.default;
-    programs.walker.package = pkgs.walker;
-    # inputs.walker.packages.${pkgs.stdenv.hostPlatform.system}.walker;
-
-    programs.elephant.package = pkgs.elephant;
-    programs.elephant.provider = {
-      websearch = {
-        settings = {
-          entries = [
-            {
-              name = "Kagi";
-              url = "https://kagi.com/search?q=%TERM%";
-              default = true;
-            }
-          ];
-        };
-
+    services.hypridle.settings = {
+      general = {
+        lock_cmd = "${getExe pkgs.dux-shell} ipc call lock lock";
+        after_sleep_cmd = ''hyprctl dispatch "hl.dsp.dpms({ action = 'enable' })"'';
+        before_sleep_cmd = "loginctl lock-session";
       };
-    };
 
-    services.hyprsunset.settings = {
-      max-gamma = 150;
-
-      profile = [
+      listener = [
         {
-          time = "7:00";
-          identity = true;
-        }
-        {
-          time = "20:00";
-          temperature = 4000;
-          gamma = 0.9;
-        }
-        {
-          time = "21:00";
-          temperature = 3500;
-          gamma = 0.8;
-        }
-        {
-          time = "21:30";
-          temperature = 3000;
-          gamma = 0.8;
-        }
-        {
-          time = "22:00";
-          temperature = 2500;
-          gamma = 0.75;
-        }
-        {
-          time = "22:30";
-          temperature = 1900;
-          gamma = 0.7;
+          timeout = 360;
+          on-timeout = ''hyprctl dispatch "hl.dsp.dpms({ action = 'disable' })"'';
+          on-resume = ''hyprctl dispatch "hl.dsp.dpms({ action = 'enable' })"'';
         }
       ];
     };
-
-    services.hypridle.settings =
-      let
-        restartHyprsunset = "systemctl --user restart hyprsunset.service";
-      in
-      {
-        general = {
-          lock_cmd = "${getExe config.programs.quickshell.package} -n -p ${config.xdg.configHome}/quickshell/lockscreen.qml";
-          after_sleep_cmd = ''hyprctl dispatch "hl.dsp.dpms({ action = 'enable' })" && ${restartHyprsunset}'';
-          before_sleep_cmd = "loginctl lock-session";
-        };
-
-        listener = [
-          {
-            timeout = 360;
-            on-timeout = ''hyprctl dispatch "hl.dsp.dpms({ action = 'disable' })"'';
-            on-resume = ''hyprctl dispatch "hl.dsp.dpms({ action = 'enable' })" && ${restartHyprsunset}'';
-          }
-        ];
-      };
-
-    systemd.user = {
-      services.hyprland-autoname-workspaces = mkIf hyprland-autoname-workspaces.enable {
-        Unit = {
-          Description = "hyprland-autoname-workspaces";
-          After = [ config.wayland.systemd.target ];
-          Requires = [ "quickshell.service" ];
-          PartOf = [ config.wayland.systemd.target ];
-        };
-
-        Service = {
-          ExecStart = getExe hyprland-autoname-workspaces.package;
-          Restart = "always";
-          RestartSec = "2";
-        };
-
-        Install.WantedBy = [ config.wayland.systemd.target ];
-      };
-    };
-  };
-
-  options.services.hyprland-autoname-workspaces = {
-    enable = mkEnableOption "hyprland-autoname-workspaces";
-    package = mkPackageOption pkgs "hyprland-autoname-workspaces";
   };
 }

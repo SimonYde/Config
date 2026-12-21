@@ -29,11 +29,10 @@ in
 {
   imports = [
     ./browser.nix
-    ./awww.nix
+    ./wallpaper.nix
     ./voxtype.nix
 
     inputs.spicetify-nix.homeManagerModules.default
-    inputs.walker.homeManagerModules.default
     inputs.voxtype.homeManagerModules.default
   ];
 
@@ -108,6 +107,12 @@ in
         mimeApps = {
           enable = true;
 
+          associations.added = {
+            "inode/directory" = "${file-manager.name}.desktop";
+            "x-scheme-handler/file" = "${file-manager.name}.desktop";
+            "x-scheme-handler/sftp" = "${file-manager.name}.desktop";
+          };
+
           defaultApplications = {
             "text/markdown" = "${editor.name}.desktop";
             "text/plain" = "${editor.name}.desktop";
@@ -118,6 +123,8 @@ in
             "application/x-yaml" = "${editor.name}.desktop";
 
             "inode/directory" = "${file-manager.name}.desktop";
+            "x-scheme-handler/file" = "${file-manager.name}.desktop";
+            "x-scheme-handler/sftp" = "${file-manager.name}.desktop";
 
             "application/pdf" = "org.pwmt.zathura-pdf-mupdf.desktop";
 

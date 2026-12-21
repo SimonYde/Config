@@ -5,7 +5,7 @@ use std/log
 const PROFILE_DIR = '/nix/var/nix/profiles/system/'
 
 const SERVICES = [
-    walker.service elephant.service nextcloud-client.service network-manager-applet.service xdg-desktop-portal-gtk.service quickshell.service
+    nextcloud-client.service network-manager-applet.service xdg-desktop-portal-gtk.service dms.service
 ]
 
 def restart-user-services [ ] {

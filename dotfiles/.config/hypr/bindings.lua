@@ -11,11 +11,11 @@ hl.bind('SUPER + V', hl.dsp.exec_cmd('voxtype record toggle'))
 hl.bind('SUPER + ALT + B', hl.dsp.exec_cmd(uwsm .. 'random-wallpaper'))
 hl.bind('SUPER + ALT + L', hl.dsp.exec_cmd(uwsm .. 'toggle-display'))
 
-hl.bind('SUPER + space', hl.dsp.exec_cmd('walker'))
-hl.bind('SUPER + period', hl.dsp.exec_cmd('walker -m symbols'))
-hl.bind('SUPER + comma', hl.dsp.exec_cmd('walker -m clipboard'))
-hl.bind('SUPER + W', hl.dsp.exec_cmd('walker -m windows'))
-hl.bind('SUPER + escape', hl.dsp.global('quickshell:power-menu'))
+hl.bind('SUPER + space', hl.dsp.exec_cmd('dms ipc call spotlight toggle'))
+hl.bind('SUPER + period', hl.dsp.exec_cmd('dms ipc call spotlight toggle'))
+hl.bind('SUPER + comma', hl.dsp.exec_cmd('dms ipc call clipboard toggle'))
+hl.bind('SUPER + W', hl.dsp.exec_cmd('dms ipc call hypr toggleOverview'))
+hl.bind('SUPER + escape', hl.dsp.exec_cmd('dms ipc call powermenu toggle'))
 
 -- Screenshots
 hl.bind('SUPER + SHIFT + S', hl.dsp.exec_cmd(uwsm .. 'hyprshot --clipboard-only -m region'))
@@ -64,17 +64,25 @@ for i = 1, 10 do
     hl.bind('SUPER + SHIFT + ' .. key, hl.dsp.window.move({ workspace = i }))
 end
 
--- Audio / brightness / media OSD handled by quickshell GlobalShortcuts.
-hl.bind('XF86AudioMicMute', hl.dsp.global('quickshell:mic-mute'), { locked = true })
-hl.bind('XF86AudioMute', hl.dsp.global('quickshell:volume-mute'), { locked = true })
-hl.bind('XF86AudioRaiseVolume', hl.dsp.global('quickshell:volume-up'), { locked = true, repeating = true })
-hl.bind('XF86AudioLowerVolume', hl.dsp.global('quickshell:volume-down'), { locked = true, repeating = true })
-hl.bind('XF86MonBrightnessUp', hl.dsp.global('quickshell:brightness-up'), { locked = true, repeating = true })
-hl.bind('XF86MonBrightnessDown', hl.dsp.global('quickshell:brightness-down'), { locked = true, repeating = true })
-hl.bind('XF86AudioPlay', hl.dsp.global('quickshell:media-play-pause'), { locked = true })
-hl.bind('XF86AudioPause', hl.dsp.global('quickshell:media-play-pause'), { locked = true })
-hl.bind('XF86AudioNext', hl.dsp.global('quickshell:media-next'), { locked = true })
-hl.bind('XF86AudioPrev', hl.dsp.global('quickshell:media-prev'), { locked = true })
+-- Audio / brightness / media OSD handled by Dux Shell.
+hl.bind('XF86AudioMicMute', hl.dsp.exec_cmd('dms ipc call mic mute'), { locked = true })
+hl.bind('XF86AudioMute', hl.dsp.exec_cmd('dms ipc call audio mute'), { locked = true })
+hl.bind('XF86AudioRaiseVolume', hl.dsp.exec_cmd('dms ipc call audio increment 3'), { locked = true, repeating = true })
+hl.bind('XF86AudioLowerVolume', hl.dsp.exec_cmd('dms ipc call audio decrement 3'), { locked = true, repeating = true })
+hl.bind(
+    'XF86MonBrightnessUp',
+    hl.dsp.exec_cmd('dms ipc call brightness increment 5 ""'),
+    { locked = true, repeating = true }
+)
+hl.bind(
+    'XF86MonBrightnessDown',
+    hl.dsp.exec_cmd('dms ipc call brightness decrement 5 ""'),
+    { locked = true, repeating = true }
+)
+hl.bind('XF86AudioPlay', hl.dsp.exec_cmd('dms ipc call mpris playPause'), { locked = true })
+hl.bind('XF86AudioPause', hl.dsp.exec_cmd('dms ipc call mpris playPause'), { locked = true })
+hl.bind('XF86AudioNext', hl.dsp.exec_cmd('dms ipc call mpris next'), { locked = true })
+hl.bind('XF86AudioPrev', hl.dsp.exec_cmd('dms ipc call mpris previous'), { locked = true })
 
 -- Resizing
 hl.bind('SUPER + code:20', hl.dsp.layout('colresize -conf'), { repeating = true })
@@ -89,7 +97,7 @@ hl.bind('SUPER + Z', hl.dsp.workspace.toggle_special('scratch1'))
 hl.bind('SUPER + SHIFT + Z', hl.dsp.window.move({ workspace = 'special:scratch1' }))
 hl.bind('SUPER + X', hl.dsp.workspace.toggle_special('scratch2'))
 hl.bind('SUPER + SHIFT + X', hl.dsp.window.move({ workspace = 'special:scratch2' }))
-hl.bind('SUPER + C', hl.dsp.workspace.toggle_special('scratch3'))
-hl.bind('SUPER + SHIFT + C', hl.dsp.window.move({ workspace = 'special:scratch3' }))
+hl.bind('SUPER + C', hl.dsp.workspace.toggle_special('calendar'))
+hl.bind('SUPER + SHIFT + C', hl.dsp.window.move({ workspace = 'special:calendar' }))
 hl.bind('SUPER + D', hl.dsp.workspace.toggle_special('scratch4'))
 hl.bind('SUPER + SHIFT + D', hl.dsp.window.move({ workspace = 'special:scratch4' }))

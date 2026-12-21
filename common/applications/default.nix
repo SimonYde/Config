@@ -9,7 +9,6 @@
     ./email.nix
     ./gaming.nix
     ./hyprland.nix
-    ./quickshell-greeter
     ./monitoring.nix
     ./postgresql.nix
     ./tailscale.nix

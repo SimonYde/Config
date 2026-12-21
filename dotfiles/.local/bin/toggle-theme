@@ -3,12 +3,10 @@
 use std/log
 
 const SERVICES = [
-    walker.service
-    elephant.service
     nextcloud-client.service
     network-manager-applet.service
     xdg-desktop-portal-gtk.service
-    quickshell.service
+    dms.service
 ]
 
 # Brave reads the GTK theme once at startup and does not follow system theme
@@ -35,7 +33,7 @@ def restart-brave [] {
         sleep 250ms
     }
 
-    # Launch via uwsm as a detached transient user service so the browser survives this script (and the quickshell restart).
+    # Launch via uwsm as a detached transient user service so the browser survives this script (and the DMS restart).
     ^uwsm-app -t service -S both -- brave-origin --restore-last-session
 }
 

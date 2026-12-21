@@ -6,7 +6,6 @@ const SERVICES = [
     tailscale-systray.service
     network-manager-applet.service
     random-wallpaper.timer
-    awww.service
 ]
 
 def main [] {

@@ -31,23 +31,24 @@ in
       package = pkgs.papirus-icon-theme;
     };
     targets = {
-      fzf.enable = false;
-      firefox.profileNames = [ config.home.username ];
       firefox.colorTheme.enable = true;
-      floorp.profileNames = [ config.home.username ];
+      firefox.profileNames = [ config.home.username ];
       floorp.colorTheme.enable = true;
+      floorp.profileNames = [ config.home.username ];
+      fzf.enable = false;
+      gnome-text-editor.enable = false;
       gnome.enable = false;
+      hyprland.enable = false;
+      jjui.enable = false;
+      ncspot.enable = false;
+      neovide.enable = false;
       neovim.enable = false;
       nushell.enable = false;
-      neovide.enable = false;
-      ncspot.enable = false;
-      vivid.enable = false;
-      hyprland.enable = false;
-      wezterm.enable = false;
-      jjui.enable = false;
+      river.enable = false;
       rofi.enable = false;
+      vivid.enable = false;
+      wezterm.enable = false;
       zellij.enable = true;
-      gnome-text-editor.enable = false;
     };
   };
 
@@ -219,8 +220,6 @@ in
 
     vivid.activeTheme = colors.slug;
 
-    walker.config.theme = mkForce "stylix";
-
     wezterm.colorSchemes.stylix = with colors.withHashtag; {
       ansi = [
         base00
@@ -283,7 +282,7 @@ in
     };
   };
 
-  services.awww.wallpaperDir = "${config.xdg.userDirs.pictures}/wallpapers/${colors.slug}";
+  services.wallpaper.directory = "${config.xdg.userDirs.pictures}/wallpapers/${colors.slug}";
   wayland.windowManager.hyprland = {
     settings = with colors; {
       config = {
@@ -323,43 +322,6 @@ in
         accent_secondary = rgb base0E;
       };
     };
-
-  xdg.configFile."quickshell/Theme.qml".text =
-    with colors.withHashtag; # qml
-    ''
-      pragma Singleton
-      import QtQuick
-
-      QtObject {
-          // Expose Stylix's Base16 palette directly to Quickshell components.
-          readonly property bool isDark: ${lib.boolToString isDark}
-          readonly property color base00: "${base00}"
-          readonly property color base01: "${base01}"
-          readonly property color base02: "${base02}"
-          readonly property color base03: "${base03}"
-          readonly property color base04: "${base04}"
-          readonly property color base05: "${base05}"
-          readonly property color base06: "${base06}"
-          readonly property color base07: "${base07}"
-          readonly property color base08: "${base08}"
-          readonly property color base09: "${base09}"
-          readonly property color base0A: "${base0A}"
-          readonly property color base0B: "${base0B}"
-          readonly property color base0C: "${base0C}"
-          readonly property color base0D: "${base0D}"
-          readonly property color base0E: "${base0E}"
-          readonly property color base0F: "${base0F}"
-
-          readonly property color background: "${base00}"
-          readonly property color base: "${base01}"
-          readonly property color surface: "${base02}"
-          readonly property color text: "${base05}"
-          readonly property color brightText: "${base07}"
-          readonly property color muted: "${base04}"
-          readonly property color accent: "${base0D}"
-          readonly property color accentSecondary: "${base0E}"
-      }
-    '';
 
   xdg.configFile."wezterm/stylix.lua".text =
     with colors.withHashtag; # lua

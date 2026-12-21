@@ -6,6 +6,10 @@ hl.config({
         gaps_out = 2,
         layout = 'scrolling',
         resize_on_border = true,
+
+        col = {
+            inactive_border = 'rgba(00000000)',
+        },
     },
 
     input = {

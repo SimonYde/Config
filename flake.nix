@@ -198,14 +198,6 @@
       };
     };
 
-    walker = {
-      url = "github:abenz1267/walker";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        systems.follows = "systems";
-      };
-    };
-
     waybar = {
       url = "github:Alexays/Waybar";
       inputs = {
