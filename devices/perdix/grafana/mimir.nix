@@ -58,6 +58,7 @@ in
         distributor.instance_limits.max_ingestion_rate = 0; # unlimited
 
         limits = {
+          compactor_blocks_retention_period = "90d";
           ingestion_rate = 1000000; # can't set to unlimited :(
           out_of_order_time_window = "12h";
           max_global_series_per_user = 0; # unlimited
