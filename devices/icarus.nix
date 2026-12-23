@@ -6,15 +6,15 @@
   ...
 }:
 let
-  inherit (lib) getExe mkForce;
+  inherit (lib) getExe;
 in
 {
   imports = [
-    ../common/desktop.nix
     inputs.nixos-hardware.nixosModules.common-pc
     inputs.nixos-hardware.nixosModules.common-cpu-amd-pstate
     inputs.nixos-hardware.nixosModules.common-pc-ssd
-    inputs.lanzaboote.nixosModules.lanzaboote
+
+    ../common/desktop.nix
   ];
 
   # Personal configurations
@@ -34,26 +34,8 @@ in
 
   system.stateVersion = "25.05";
 
-  boot = {
-    loader.systemd-boot.enable = mkForce false;
-    kernelPackages = pkgs.linuxPackages_latest;
-    # kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-x86_64-v3;
-
-    lanzaboote = {
-      enable = true;
-      pkiBundle = "/var/lib/sbctl";
-      settings = {
-        timeout = "menu-force";
-        default = "auto-windows";
-      };
-    };
-  };
-
-  environment.systemPackages = with pkgs; [
-    sbctl
-  ];
-
-  fonts.fontconfig.subpixel.rgba = "rgb";
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+  # boot.kernelPackages = pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-x86_64-v3;
 
   programs = {
     hyprland.enable = true;
@@ -65,12 +47,11 @@ in
 
     ratbagd.enable = true;
 
-    resolved.settings.Resolve.FallbackDNS = lib.mkForce [ "" ];
-
     syncthing.enable = true;
 
     xserver.xkb.layout = "eu";
 
+    # Stop Logitech Lightspeed from waking machine
     udev.extraRules = # udev
       ''
         ACTION=="add", SUBSYSTEM=="usb", DRIVERS=="usb", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="c547", ATTR{power/wakeup}="disabled", ATTR{driver/1-1/power/wakeup}="disabled"

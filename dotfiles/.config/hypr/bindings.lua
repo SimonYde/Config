@@ -6,7 +6,6 @@ hl.bind('SUPER + SHIFT + F', hl.dsp.exec_cmd(uwsm .. _G.terminal .. ' -e yazi'))
 hl.bind('SUPER + O', hl.dsp.exec_cmd(uwsm .. 'obsidian'))
 hl.bind('SUPER + G', hl.dsp.exec_cmd(uwsm .. 'hyprland-gamemode'))
 hl.bind('SUPER + L', hl.dsp.exec_cmd(uwsm .. 'loginctl lock-session'))
-hl.bind('SUPER + V', hl.dsp.exec_cmd('voxtype record toggle'))
 
 hl.bind('SUPER + ALT + B', hl.dsp.exec_cmd(uwsm .. 'random-wallpaper'))
 hl.bind('SUPER + ALT + L', hl.dsp.exec_cmd(uwsm .. 'toggle-display'))
@@ -74,12 +73,12 @@ hl.bind('XF86AudioRaiseVolume', hl.dsp.exec_cmd('dms ipc call audio increment 3'
 hl.bind('XF86AudioLowerVolume', hl.dsp.exec_cmd('dms ipc call audio decrement 3'), { locked = true, repeating = true })
 hl.bind(
     'XF86MonBrightnessUp',
-    hl.dsp.exec_cmd('dms ipc call brightness increment 5 ""'),
+    hl.dsp.exec_cmd('dms ipc call brightness increment 10'),
     { locked = true, repeating = true }
 )
 hl.bind(
     'XF86MonBrightnessDown',
-    hl.dsp.exec_cmd('dms ipc call brightness decrement 5 ""'),
+    hl.dsp.exec_cmd('dms ipc call brightness decrement 10'),
     { locked = true, repeating = true }
 )
 hl.bind('XF86AudioPlay', hl.dsp.exec_cmd('dms ipc call mpris playPause'), { locked = true })

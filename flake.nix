@@ -206,10 +206,6 @@
       };
     };
 
-    voxtype = {
-      url = "github:peteonrails/voxtype/v1.1.1";
-    };
-
     # My flakes
     etilbudsavis-cli = {
       url = "github:SimonYde/etilbudsavis-cli";

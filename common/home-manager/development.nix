@@ -7,6 +7,7 @@
 
 let
   inherit (lib)
+    getExe
     genAttrs
     mkPackageOption
     mkEnableOption
@@ -129,7 +130,7 @@ in
 
             ui = {
               default-command = "status";
-              pager = lib.getExe pkgs.delta;
+              pager = getExe pkgs.delta;
               diff-formatter = ":git";
               diff-editor = ":builtin";
               merge-editor = "meld";
@@ -138,8 +139,8 @@ in
             # meld resolves conflicts by default. mergiraf is configured as an
             # opt-in alternative: `jj resolve --tool mergiraf`.
             merge-tools = {
-              meld.program = lib.getExe pkgs.meld;
-              mergiraf.program = lib.getExe pkgs.mergiraf;
+              meld.program = getExe pkgs.meld;
+              mergiraf.program = getExe pkgs.mergiraf;
             };
 
             revsets.git-sign-on-push = "~signed() & mine()";
@@ -288,7 +289,7 @@ in
         android-tools
       ];
 
-      home.sessionVariables.ANDROID_SDK_HOME = "${config.xdg.configHome}/android";
+      home.sessionVariables.ANDROID_SDK_HOME = "${config.xdg.dataHome}/android";
 
       systemd.user.services.adb-server = {
         Unit.Description = "adb server daemon";
@@ -333,6 +334,8 @@ in
         beam.interpreters.erlang
         beam.packages.erlang.rebar3
       ];
+
+      programs.starship.settings.gleam.disabled = false;
     })
 
     (mkIf cfg.go.enable {
@@ -404,17 +407,21 @@ in
         lua-language-server
       ];
 
-      programs.stylua = {
-        enable = true;
-        settings = {
-          call_parentheses = "Always";
-          collapse_simple_statement = "Always";
-          column_width = 120;
-          indent_type = "Spaces";
-          indent_width = 4;
-          line_endings = "Unix";
-          quote_style = "AutoPreferSingle";
+      programs = {
+        stylua = {
+          enable = true;
+          settings = {
+            call_parentheses = "Always";
+            collapse_simple_statement = "Always";
+            column_width = 120;
+            indent_type = "Spaces";
+            indent_width = 4;
+            line_endings = "Unix";
+            quote_style = "AutoPreferSingle";
+          };
         };
+
+        starship.settings.lua.disabled = false;
       };
     })
 
@@ -441,7 +448,11 @@ in
         ocaml
       ];
 
-      programs.opam.enable = true;
+      programs = {
+        opam.enable = true;
+
+        starship.settings.ocaml.disabled = false;
+      };
     })
 
     (mkIf cfg.odin.enable {
@@ -449,6 +460,8 @@ in
         odin
         ols
       ];
+
+      programs.starship.settings.odin.disabled = false;
     })
 
     (mkIf cfg.python.enable {
@@ -550,6 +563,8 @@ in
           ++ config.lib.meta.lazyNeovimPlugins [
             crates-nvim
           ];
+
+        starship.settings.rust.disabled = false;
       };
     })
 
@@ -562,6 +577,8 @@ in
         typstyle # Formatter
         polylux2pdfpc # Converting slides into `.pdfpc` file with speaker notes
       ];
+
+      programs.starship.settings.typst.disabled = false;
     })
 
     (mkIf cfg.zig.enable {

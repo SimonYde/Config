@@ -30,10 +30,8 @@ in
   imports = [
     ./browser.nix
     ./wallpaper.nix
-    ./voxtype.nix
 
     inputs.spicetify-nix.homeManagerModules.default
-    inputs.voxtype.homeManagerModules.default
   ];
 
   config = mkMerge [
@@ -76,7 +74,6 @@ in
         ncspot.enable = false;
         spicetify.enable = true;
         vivid.enable = true;
-        voxtype.enable = false;
         thunderbird.enable = false;
         yt-dlp.enable = true;
         zathura.enable = true;

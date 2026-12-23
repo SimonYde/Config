@@ -4,10 +4,12 @@
   lib,
   ...
 }:
+let
+  inherit (lib) mkForce;
+in
 {
   imports = [
     inputs.nixos-hardware.nixosModules.framework-amd-ai-300-series
-    inputs.lanzaboote.nixosModules.lanzaboote
     ../common/desktop.nix
   ];
 
@@ -31,33 +33,14 @@
     };
   };
 
-  boot = {
-    loader.systemd-boot.enable = lib.mkForce false;
-
-    kernelPackages = pkgs.linuxPackages_latest;
-
-    lanzaboote = {
-      enable = true;
-      pkiBundle = "/var/lib/sbctl";
-      autoGenerateKeys.enable = true;
-      autoEnrollKeys = {
-        enable = true;
-        autoReboot = true;
-        includeFirmwareBuiltinKeys = true;
-      };
-    };
-
-    binfmt.emulatedSystems = [ "aarch64-linux" ];
-  };
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   environment.sessionVariables.NIXOS_OZONE_WL = 1;
 
-  environment.systemPackages = with pkgs; [
-    sbctl # Secure boot
-    virtiofsd
-  ];
-
-  fonts.fontconfig.subpixel.rgba = "rgb";
+  hardware.framework.laptop13.audioEnhancement = {
+    enable = true;
+    rawDeviceName = "alsa_output.pci-0000_c1_00.6.analog-stereo";
+  };
 
   programs = {
     hyprland.enable = true;
@@ -65,22 +48,14 @@
       enable = true;
       capSysNice = true;
     };
-    partition-manager.enable = true;
+    partition-manager.enable = false;
     virt-manager.enable = true;
-  };
-
-  hardware.framework.laptop13.audioEnhancement = {
-    enable = true;
-    rawDeviceName = "alsa_output.pci-0000_c1_00.6.analog-stereo";
   };
 
   services = {
     fwupd.enable = true;
-    hardware.openrgb.enable = true;
     ratbagd.enable = true;
     upower.enable = true;
-
-    resolved.settings.Resolve.FallbackDNS = lib.mkForce [ "9.9.9.9" ];
 
     syncthing.enable = true;
 
@@ -174,11 +149,7 @@
       };
     };
 
-    xserver.xkb = {
-      layout = "eu";
-      variant = "";
-      options = "";
-    };
+    xserver.xkb.layout = "eu";
 
     pipewire = {
       wireplumber.configPackages = [
@@ -191,9 +162,7 @@
     };
   };
 
-  security.polkit.enablePkexecWrapper = true;
-
-  systemd.services.kanata-home-row-mods.wantedBy = lib.mkForce [ ];
+  systemd.services.kanata-home-row-mods.wantedBy = mkForce [ ];
 
   # Filesystems
   fileSystems = {
@@ -212,23 +181,23 @@
     };
   };
 
-  systemd.services.framework-power = {
-    description = "set framework battery limit";
-    wantedBy = [
-      "basic.target"
-      "suspend.target"
-      "hibernate.target"
-    ];
-    after = [
-      "sysinit.target"
-      "local-fs.target"
-      "suspend.target"
-      "hibernate.target"
-    ];
-
-    serviceConfig = {
-      Type = "simple";
-      ExecStart = "${lib.getExe pkgs.framework-tool} --charge-limit 80";
-    };
-  };
+  # systemd.services.framework-power = {
+  #   description = "set framework battery limit";
+  #   wantedBy = [
+  #     "basic.target"
+  #     "suspend.target"
+  #     "hibernate.target"
+  #   ];
+  #   after = [
+  #     "sysinit.target"
+  #     "local-fs.target"
+  #     "suspend.target"
+  #     "hibernate.target"
+  #   ];
+  #
+  #   serviceConfig = {
+  #     Type = "simple";
+  #     ExecStart = "${lib.getExe pkgs.framework-tool} --charge-limit 80";
+  #   };
+  # };
 }

@@ -298,7 +298,7 @@
         "format": "short",
         "syncPositionAcrossScreens": true
       },
-      "enabled": false,
+      "enabled": true,
       "id": "lock_date",
       "widgetType": "lockDate"
     },
@@ -307,7 +307,7 @@
         "displayPreferences": [
           "all"
         ],
-        "passwordVisibility": "typing",
+        "passwordVisibility": "always",
         "profileVisibility": "never",
         "style": "expressive",
         "syncPositionAcrossScreens": true
@@ -389,7 +389,7 @@
         "format": "short",
         "syncPositionAcrossScreens": true
       },
-      "enabled": false,
+      "enabled": true,
       "id": "lock_date",
       "widgetType": "lockDate"
     },
@@ -398,7 +398,7 @@
         "displayPreferences": [
           "all"
         ],
-        "passwordVisibility": "typing",
+        "passwordVisibility": "always",
         "profileVisibility": "never",
         "style": "expressive",
         "syncPositionAcrossScreens": true
@@ -455,5 +455,12 @@
   "showWeekNumber": true,
   "springBounce": 1,
   "systemTrayIconTintMode": "none",
-  "weatherEnabled": false
+  "weatherEnabled": false,
+  "lockScreenPowerOffMonitorsOnLock": false,
+  "lockBeforeSuspend": false,
+  "spotlightSectionViewModes": {
+    "apps": "grid"
+  },
+  "osdAlwaysShowValue": false,
+  "osdPosition": 5
 }

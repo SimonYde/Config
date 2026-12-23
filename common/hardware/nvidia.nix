@@ -1,16 +1,16 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ config, lib, ... }:
 let
-  inherit (lib) mkIf mkEnableOption mkDefault;
+  inherit (lib)
+    mkDefault
+    mkEnableOption
+    mkForce
+    mkIf
+    ;
   cfg = config.syde.hardware.nvidia;
 in
 {
   config = mkIf cfg.enable {
-    nixpkgs.config.cudaSupport = lib.mkForce true;
+    nixpkgs.config.cudaSupport = mkForce true;
 
     services.xserver.videoDrivers = [ "nvidia" ];
 

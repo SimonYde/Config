@@ -6,14 +6,16 @@
   ...
 }:
 let
-  inherit (lib) mkDefault mkOverride;
+  inherit (lib) mkDefault mkOverride mkForce;
 in
 {
 
   imports = [
-    ./applications/netbird-client.nix
-    ./base/theming/nixos.nix
     ./.
+    ./base/theming/nixos.nix
+
+    ./applications/netbird-client.nix
+    ./applications/secure-boot.nix
   ];
 
   home-manager.users.${username}.imports = [
@@ -57,6 +59,8 @@ in
       piper
     ];
 
+  fonts.fontconfig.subpixel.rgba = "rgb";
+
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "da_DK.UTF-8";
     LC_IDENTIFICATION = "da_DK.UTF-8";
@@ -71,8 +75,6 @@ in
 
   networking = {
     useDHCP = mkDefault true;
-
-    firewall.enable = false;
 
     networkmanager = {
       enable = true;
@@ -108,6 +110,11 @@ in
       };
     };
 
+    resolved = {
+      enable = true;
+      settings.Resolve.FallbackDNS = mkForce [ "" ];
+    };
+
     udisks2.enable = true;
   };
 
@@ -130,8 +137,6 @@ in
         });
       '';
   };
-
-  services.resolved.enable = true;
 
   users.users.${username}.extraGroups = [ "netbird" ];
 }

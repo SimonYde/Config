@@ -18,18 +18,19 @@ in
 
     right_format = concatStrings [
       "$cmd_duration"
-      "$rust"
-      "$elm"
-      "$golang"
-      "$ocaml"
-      "$java"
-      "$scala"
-      "$lua"
-      "$zig"
-      "$python"
-      "$typst"
-      "$gleam"
       "$direnv"
+
+      "$gleam"
+      "$golang"
+      "$java"
+      "$lua"
+      "$ocaml"
+      "$odin"
+      "$python"
+      "$rust"
+      "$scala"
+      "$typst"
+      "$zig"
     ];
 
     # Modules
@@ -71,10 +72,7 @@ in
       heuristic = false;
     };
 
-    elm = {
-      disabled = mkDefault true;
-      symbol = " ";
-    };
+    gleam.disabled = mkDefault true;
 
     golang = {
       disabled = mkDefault true;
@@ -85,16 +83,24 @@ in
       disabled = mkDefault true;
       symbol = " ";
     };
+    lua.disabled = mkDefault true;
+
+    ocaml.disabled = mkDefault true;
+    odin.disabled = mkDefault true;
 
     python = {
       disabled = mkDefault true;
       symbol = " ";
     };
 
+    rust.disabled = mkDefault true;
+
     scala = {
       disabled = mkDefault true;
       symbol = " ";
     };
+
+    typst.disabled = mkDefault true;
 
     zig = {
       disabled = mkDefault true;
