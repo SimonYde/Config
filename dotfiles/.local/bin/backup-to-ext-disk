@@ -1,0 +1,11 @@
+#!/usr/bin/env -S nu --no-config-file
+
+use std/log
+
+def main [
+    source: string,
+    destination: string
+] {
+    rsync --verbose --human-readable --partial --progress --recursive --fsync --copy-links --update --delete $source $destination
+
+}
