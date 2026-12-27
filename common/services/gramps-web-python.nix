@@ -33,10 +33,18 @@ let
     gramps-object-query-language = noCheck (
       pyfinal.callPackage (pkgDir + "/gramps-object-query-language.nix") { }
     );
+    # webargs 8.7.1 requires flit_core<4, but nixpkgs now ships flit-core 4.
+    webargs = pyprev.webargs.overridePythonAttrs (_: {
+      build-system = [ pyfinal.flit-core_3 ];
+    });
     gramps-gedcom7 = noCheck (pyfinal.callPackage (pkgDir + "/gramps-gedcom7.nix") { });
     gedcom7 = noCheck (pyfinal.callPackage (pkgDir + "/gedcom7.nix") { });
     yclade = noCheck (pyfinal.callPackage (pkgDir + "/yclade.nix") { });
-    flask-smorest = noCheck (pyfinal.callPackage (pkgDir + "/flask-smorest.nix") { });
+    flask-smorest = noCheck (
+      (pyfinal.callPackage (pkgDir + "/flask-smorest.nix") { }).overridePythonAttrs (_: {
+        build-system = [ pyfinal.flit-core_3 ];
+      })
+    );
     # gramps-web-api >= 3.25 requires Authlib >= 1.9 (OIDC).
     authlib =
       if lib.versionAtLeast pyprev.authlib.version "1.9.0" then

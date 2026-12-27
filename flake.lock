@@ -536,25 +536,23 @@
       "locked": {
         "lastModified": 1797976756,
         "narHash": "sha256-f/qnAY7vxld4vmbv3OS+NfbtHYJykgJsVx0KyY7faHw=",
-        "ref": "refs/heads/master",
+        "owner": "SimonYde",
+        "repo": "grawlix.nix",
         "rev": "ea11233349eb59631e2cbebbaed3ff8560ad716c",
-        "revCount": 8,
-        "type": "git",
-        "url": "https://codeberg.org/SimonYde/grawlix.nix"
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "https://codeberg.org/SimonYde/grawlix.nix"
+        "owner": "SimonYde",
+        "repo": "grawlix.nix",
+        "type": "github"
       }
     },
     "grawlix_2": {
       "inputs": {
         "flake-utils": [
-          "grawlix",
           "flake-utils"
         ],
         "nixpkgs": [
-          "grawlix",
           "nixpkgs"
         ]
       },
@@ -565,7 +563,7 @@
         "rev": "ec66263da4f78a7b6bbd47bc70165d5c20fda539",
         "revCount": 101,
         "type": "git",
-        "url": "https://codeberg.org/islet/grawlix"
+        "url": "ssh://git@codeberg.org/islet/grawlix.git"
       },
       "original": {
         "type": "git",
@@ -1060,17 +1058,14 @@
     "nixpkgs_3": {
       "locked": {
         "lastModified": 1798271609,
-        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
+        "narHash": "sha256-ImXzMF0uU8QIoXfKlrcpfTsa22ICVBPxGHyh2TgRhAQ=",
         "rev": "08188e72276848880a783b2a36619fe3766f3173",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1152056.08188e722768/nixexprs.tar.zst?lastModified=1798271609&rev=08188e72276848880a783b2a36619fe3766f3173"
       },
       "original": {
-        "owner": "NixOS",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
       }
     },
     "nur": {
@@ -1291,18 +1286,15 @@
     },
     "stable": {
       "locked": {
-        "lastModified": 1798067562,
-        "narHash": "sha256-A6OQcR0uixYqRPYj4NhukmyBaryzfQWWkq9LRHEUMyI=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "90465a9eff07498f9617c2a97f2a048a421ea0e7",
-        "type": "github"
+        "lastModified": 1797992934,
+        "narHash": "sha256-NFeUcyPREt8VF1JirGRXZF73xicuJQI7wCI4wKI9Z5I=",
+        "rev": "a70507a5bf7d2cf17e49402ec3da4471a4d2867d",
+        "type": "tarball",
+        "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.3468.a70507a5bf7d/nixexprs.tar.zst?lastModified=1797992934&rev=a70507a5bf7d2cf17e49402ec3da4471a4d2867d"
       },
       "original": {
-        "owner": "NixOS",
-        "ref": "nixos-26.05",
-        "repo": "nixpkgs",
-        "type": "github"
+        "type": "tarball",
+        "url": "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst"
       }
     },
     "stylix": {

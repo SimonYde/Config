@@ -39,7 +39,25 @@ inputs: [
       inherit (inputs.rustaceanvim.packages.${system}) codelldb;
       inherit (inputs.typst-languagetool.packages.${system}) typst-languagetool-lsp;
 
-      grawlix = inputs.grawlix.packages.${system}.default;
+      # The upstream flake uses a commit hash as the version, which newer
+      # nixpkgs rejects in the Python metadata check.
+      grawlix = inputs.grawlix.packages.${system}.default.overrideAttrs (_: {
+        dontCheckPythonMetadata = true;
+      });
+
+      # devenv 2.4.0 pins Nix 2.35, which is incompatible with libgit2 2.0.
+      # Nix 2.35 in nixpkgs is built against libgit2 1.x.
+      devenv = prev.devenv.override {
+        nixVersions = prev.nixVersions.extend (
+          _: super: {
+            nixComponents_git = super.nixComponents_git.overrideScope (
+              _: _: {
+                inherit (prev) libgit2;
+              }
+            );
+          }
+        );
+      };
 
       comma = prev.comma.override {
         nix = inputs.lix.packages.${system}.default;
@@ -71,7 +89,11 @@ inputs: [
         nix = inputs.lix.packages.${system}.default;
         ageBin = prev.lib.getExe final.rage;
       };
-      audiobook-dl = inputs.audiobook-dl.packages.${system}.default;
+      # The upstream flake uses a non-PEP-440 version, which newer nixpkgs
+      # rejects in the Python metadata check.
+      audiobook-dl = inputs.audiobook-dl.packages.${system}.default.overrideAttrs (_: {
+        dontCheckPythonMetadata = true;
+      });
       etilbudsavis-cli = inputs.etilbudsavis-cli.packages.${system}.default;
 
       rbw = prev.rbw.overrideAttrs (

@@ -2,8 +2,8 @@
   description = "NixOS configuration";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    stable.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+    stable.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     nur = {
       url = "github:nix-community/NUR";
       inputs = {
@@ -229,10 +229,17 @@
     };
 
     grawlix = {
-      url = "git+https://codeberg.org/SimonYde/grawlix.nix";
+      url = "github:SimonYde/grawlix.nix";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-utils.follows = "flake-utils";
+        grawlix = {
+          url = "git+ssh://git@codeberg.org/islet/grawlix.git";
+          inputs = {
+            nixpkgs.follows = "nixpkgs";
+            flake-utils.follows = "flake-utils";
+          };
+        };
       };
     };
 

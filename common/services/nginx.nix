@@ -104,6 +104,10 @@ in
           }
         '';
 
+        prependConfig = ''
+          worker_rlimit_nofile 8192;
+        '';
+
         eventsConfig = ''
           worker_connections 2048;
         '';

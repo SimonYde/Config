@@ -40,7 +40,9 @@ in
       rejectSSL = true;
       enableACME = mkForce false;
       forceSSL = mkForce false;
-      locations."/".return = "404";
+      # Misdirected-request safeguard for the TLS default server (gixy
+      # http2_misdirected_request); required with HTTP/3 enabled.
+      locations."/".return = "421";
     };
   };
 }

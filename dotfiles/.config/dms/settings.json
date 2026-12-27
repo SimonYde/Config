@@ -1,5 +1,4 @@
 {
-  "animationDuration": 241,
   "barConfigs": [
     {
       "attachToScreenEdge": false,
@@ -10,7 +9,7 @@
       "barLengthMode": "full",
       "barLengthPadding": 0,
       "barLengthPercent": 80,
-      "batteryColorMode": "theme",
+      "batteryColorMode": "lowcharging",
       "borderColor": "surfaceText",
       "borderEnabled": false,
       "borderOpacity": 1,
@@ -107,11 +106,11 @@
         },
         {
           "enabled": true,
-          "focusedWindowCompactMode": true,
           "focusedWindowShowIcon": true,
           "focusedWindowSize": 1,
           "id": "focusedWindow",
-          "overflowMode": "section"
+          "overflowMode": "section",
+          "focusedWindowShowAppName": false
         }
       ],
       "maximizeDetection": true,
@@ -135,8 +134,32 @@
           "trayUseInlineExpansion": false
         },
         "clipboard",
-        "cpuUsage",
-        "memUsage",
+        {
+          "enabled": true,
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
+        },
+        {
+          "enabled": true,
+          "id": "sysmon",
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
+        },
         "notificationButton",
         "battery",
         "controlCenterButton"
@@ -193,7 +216,7 @@
     }
   },
   "calendarBackend": "dankcal",
-  "configVersion": 42,
+  "configVersion": 52,
   "currentThemeCategory": "dynamic",
   "currentThemeName": "dynamic",
   "cursorSettings": {
@@ -462,5 +485,81 @@
     "apps": "grid"
   },
   "osdAlwaysShowValue": false,
-  "osdPosition": 5
+  "osdPosition": 5,
+  "motionDuration": 0,
+  "dockConfigs": [
+    {
+      "id": "dock",
+      "name": "Dock",
+      "enabled": false,
+      "screenPreferences": [
+        "all"
+      ],
+      "showOnLastDisplay": true,
+      "position": 1,
+      "mode": "compact",
+      "middleClickAction": "close",
+      "taskbarAlign": "center",
+      "widgetExpansion": "popout",
+      "iconSize": 36,
+      "spacing": 4,
+      "itemSpacing": 4,
+      "margin": 8,
+      "bottomGap": 0,
+      "transparency": 1,
+      "followInterfaceStyle": true,
+      "autoHide": false,
+      "smartAutoHide": false,
+      "useOverlayLayer": false,
+      "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
+      "showOnFullscreen": false,
+      "openOnOverview": false,
+      "groupByApp": false,
+      "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
+      "restoreSpecialWorkspaceOnClick": false,
+      "isolateDisplays": false,
+      "indicatorStyle": "circle",
+      "borderEnabled": false,
+      "borderColor": "surfaceText",
+      "borderOpacity": 1,
+      "borderThickness": 1,
+      "launcherEnabled": true,
+      "launcherLogoMode": "os",
+      "launcherLogoCustomPath": "",
+      "launcherLogoColorOverride": "",
+      "launcherLogoSizeOffset": 0,
+      "launcherLogoBrightness": 0.5,
+      "launcherLogoContrast": 1,
+      "maxVisibleApps": 0,
+      "maxVisibleRunningApps": 0,
+      "showOverflowBadge": true,
+      "showTrash": false,
+      "trashFileManager": "default",
+      "trashCustomCommand": "",
+      "magnification": false,
+      "magnificationScale": 130,
+      "magnificationProfile": "parabolic",
+      "magnificationExpand": false,
+      "order": [],
+      "widgets": [
+        {
+          "id": "dock_launcher",
+          "widgetId": "dockLauncher",
+          "enabled": true
+        },
+        {
+          "id": "dock_apps",
+          "widgetId": "appsDock",
+          "enabled": true
+        },
+        {
+          "id": "dock_trash",
+          "widgetId": "dockTrash",
+          "enabled": true
+        }
+      ]
+    }
+  ]
 }
