@@ -90,6 +90,7 @@ hl.window_rule({ match = { class = 'md.obsidian.Obsidian' }, workspace = 1 })
 hl.window_rule({ match = { class = 'brave-origin' }, workspace = '2 silent' })
 hl.window_rule({ match = { class = '^dev.duxlabs.calendar$' }, workspace = 'special:calendar silent' })
 hl.window_rule({ match = { class = '^steam$' }, workspace = 5 })
+hl.window_rule({ match = { class = '^com.moonlight_stream.Moonlight$' }, workspace = 5 })
 hl.window_rule({ match = { class = 'ferdium|Ferdium|discord|legcord|vesktop|WhatsApp' }, workspace = '9 silent' })
 
 ---------------------
@@ -112,11 +113,6 @@ local workspace_programs = {
     },
     ['special:calendar'] = {
         'uwsm-app -- dcal',
-        { -- rules
-        },
-    },
-    ['special:scratch4'] = {
-        'uwsm-app -- ' .. _G.browser .. ' --profile-directory=Default --app-id=ljkacldhgllhakfdiahgjioaamcogcin',
         { -- rules
         },
     },
