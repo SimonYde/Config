@@ -133,6 +133,7 @@ in
             url = "https://simonyde.cachix.org";
             priority = 5;
             public_key = "simonyde.cachix.org-1:8NLbpUJlsbus5yewqulyiHTxXR6ZtWF0p0O1bRYS94w=";
+            on_unavailable = "skip";
           }
           {
             url = "https://cache.nixos.org";
@@ -143,11 +144,13 @@ in
             url = "https://nix-community.cachix.org";
             priority = 20;
             public_key = "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=";
+            on_unavailable = "skip";
           }
           {
-            url = "https://attic.xuyh0120.win/lantian";
+            url = "https://cache.lantian.pub/lantian";
             priority = 30;
-            public_key = "lantian:EeAUQ+W+6r7EtwnmYjeVwx5kOGEBpjlBfPlzGlTNvHc=";
+            public_key = "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=";
+            on_unavailable = "skip";
           }
         ];
       };
