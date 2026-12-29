@@ -486,7 +486,6 @@
   },
   "osdAlwaysShowValue": false,
   "osdPosition": 5,
-  "motionDuration": 0,
   "dockConfigs": [
     {
       "id": "dock",
@@ -561,5 +560,8 @@
         }
       ]
     }
-  ]
+  ],
+  "displayProfileAutoSelect": true,
+  "displayNameMode": "model",
+  "motionDuration": 0
 }

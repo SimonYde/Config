@@ -1,12 +1,17 @@
 hl.monitor({
     output = 'desc:ASUSTek COMPUTER INC PG32UCDP T7LMQS097722',
     mode = '3840x2160@240',
-    position = '0x0',
+    -- position = '0x0',
     scale = 1,
+    vrr = 3,
+
     supports_wide_color = 1,
     supports_hdr = 0,
+    cm = "hdr",
     bitdepth = 10,
-    vrr = 3,
+    sdrbrightness = 0.95,
+    sdrsaturation = 1.0,
+    sdr_max_luminance = 450,
 })
 hl.env('AUX_DISPLAY', 'HDMI-A-1')
 

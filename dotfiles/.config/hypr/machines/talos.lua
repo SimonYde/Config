@@ -1,7 +1,7 @@
 hl.monitor({
     output = 'desc:ASUSTek COMPUTER INC PG32UCDP T7LMQS097722',
     mode = '3840x2160@120',
-    position = '0x0',
+    -- position = '0x0',
     scale = 1,
     vrr = 3,
 

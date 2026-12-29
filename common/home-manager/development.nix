@@ -65,6 +65,8 @@ in
         tlrc
 
         kdePackages.qtdeclarative
+
+        opencode-desktop
       ];
 
       # HACK(2026-09-07 Simon Yde): make rbw not spawn its own agent if the
