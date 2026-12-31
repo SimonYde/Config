@@ -96,24 +96,6 @@ inputs: [
       });
       etilbudsavis-cli = inputs.etilbudsavis-cli.packages.${system}.default;
 
-      rbw = prev.rbw.overrideAttrs (
-        finalAttrs: _: {
-          pname = "rbw-ng";
-          version = "1.22.1";
-          src = final.fetchFromGitHub {
-            owner = "TimotheFCN";
-            repo = "rbw-ng";
-            tag = finalAttrs.version;
-            hash = "sha256-5MQ+bl6aQHA0xfamGltw5EfbsWvGiujghzwaXB/CL+g=";
-          };
-
-          cargoDeps = final.rustPlatform.fetchCargoVendor {
-            inherit (finalAttrs) pname version src;
-            hash = "sha256-75uq2rCWeu8wk7l6cijpPftMX7e+iLg4cql+jlZGw0s=";
-          };
-        }
-      );
-
       adguard-exporter = final.buildGoModule {
         pname = "adguard-exporter";
         version = mkDate inputs.adguard-exporter;

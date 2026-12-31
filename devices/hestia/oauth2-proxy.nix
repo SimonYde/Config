@@ -25,6 +25,7 @@ in
         "prowlarr.${internalDomain}".allowed_groups = [ "torrenters" ];
         "sonarr.${internalDomain}".allowed_groups = [ "torrenters" ];
         "radarr.${internalDomain}".allowed_groups = [ "torrenters" ];
+        "readarr.${internalDomain}".allowed_groups = [ "torrenters" ];
         "lidarr.${internalDomain}".allowed_groups = [ "torrenters" ];
         "bazarr.${internalDomain}".allowed_groups = [ "torrenters" ];
         "bitmagnet.${internalDomain}".allowed_groups = [ "torrenters" ];

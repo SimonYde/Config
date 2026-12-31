@@ -29,12 +29,13 @@ in
 
     ./oauth2-proxy.nix
     ./bitmagnet.nix
-    ./prowlarr.nix
-    ./sonarr.nix
-    ./radarr.nix
-    ./lidarr.nix
     ./bazarr.nix
+    ./lidarr.nix
+    ./prowlarr.nix
+    ./radarr.nix
+    ./readarr.nix
     ./seerr.nix
+    ./sonarr.nix
   ];
 
   system.stateVersion = "25.11";

@@ -56,6 +56,8 @@ in
             h264 = true;
             hevc = true;
             hevc10bit = true;
+            hevcRExt10bit = true;
+            hevcRExt12bit = true;
           };
         };
       };

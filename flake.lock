@@ -3,16 +3,17 @@
     "adguard-exporter": {
       "flake": false,
       "locked": {
-        "lastModified": 1798502588,
-        "narHash": "sha256-cv25rG9Mel/DGNzoQWTBwLkN6DxW0fSQzACxSzfV9X8=",
+        "lastModified": 1757883349,
+        "narHash": "sha256-T9BtFD76hhf72x5CI1JpqpzxBoqrOqiUfyiAb2ktpFY=",
         "owner": "henrywhitaker3",
         "repo": "adguard-exporter",
-        "rev": "f98200c3eed6d0865059d4b5e34219f1a328578c",
+        "rev": "9d49a564a88d46d32a5fa5afa42b620e2ce40af7",
         "type": "github"
       },
       "original": {
         "owner": "henrywhitaker3",
         "repo": "adguard-exporter",
+        "rev": "9d49a564a88d46d32a5fa5afa42b620e2ce40af7",
         "type": "github"
       }
     },

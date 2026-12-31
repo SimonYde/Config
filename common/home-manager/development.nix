@@ -243,7 +243,14 @@ in
           enable = true;
           enableDefaultConfig = false;
 
-          settings =
+          settings = {
+            icarus-wsl = {
+              port = 2222;
+              hostname = "icarus-win";
+              forwardAgent = true;
+            };
+          }
+          //
             genAttrs
               [
                 "eunomia"

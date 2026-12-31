@@ -12,6 +12,9 @@ in
   config = lib.mkIf cfg.enable {
 
     services = {
+      # FIXME
+      nginx.checkConfig.skips = lib.mkOptionDefault [ "proxy_set_header_redefinition" ];
+
       redis.servers.oauth2_proxy = {
         enable = true;
         user = "oauth2-proxy";

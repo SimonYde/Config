@@ -73,7 +73,7 @@ config.keys = {
     {
         key = 'Enter',
         mods = 'ALT',
-        action = wezterm.action.DisableDefaultAssignment,
+        action = action.DisableDefaultAssignment,
     },
     {
         key = 's',

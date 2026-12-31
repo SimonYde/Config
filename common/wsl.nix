@@ -35,6 +35,11 @@
 
   networking.firewall.enable = false;
 
+  services.openssh.ports = [
+    22
+    2222
+  ];
+
   # Reuse the shared ssh-agent from common/applications/development.nix, but
   # bridge it to the Windows OpenSSH agent instead of running a local one.
   # The socket path and the nix-daemon environment stay inherited, so this is

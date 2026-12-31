@@ -104,8 +104,8 @@ in
           }
         '';
 
-        prependConfig = ''
-          worker_rlimit_nofile 8192;
+        appendConfig = ''
+          worker_rlimit_nofile 65536;
         '';
 
         eventsConfig = ''
