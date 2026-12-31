@@ -10,6 +10,10 @@ hl.bind('SUPER + L', hl.dsp.exec_cmd(uwsm .. 'loginctl lock-session'))
 hl.bind('SUPER + ALT + B', hl.dsp.exec_cmd(uwsm .. 'random-wallpaper'))
 hl.bind('SUPER + ALT + L', hl.dsp.exec_cmd(uwsm .. 'toggle-display'))
 
+-- Laptop lid switch: disable the internal display in clamshell mode and restore it on open.
+hl.bind('switch:on:Lid Switch', hl.dsp.exec_cmd('hyprland-lid closed'), { locked = true })
+hl.bind('switch:off:Lid Switch', hl.dsp.exec_cmd('hyprland-lid open'), { locked = true })
+
 hl.bind('SUPER + space', hl.dsp.exec_cmd('dms ipc call spotlight toggle'))
 hl.bind('SUPER + period', hl.dsp.exec_cmd('dms ipc call spotlight toggle'))
 hl.bind('SUPER + comma', hl.dsp.exec_cmd('dms ipc call clipboard toggle'))

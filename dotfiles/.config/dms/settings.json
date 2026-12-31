@@ -563,5 +563,6 @@
   ],
   "displayProfileAutoSelect": true,
   "displayNameMode": "model",
-  "motionDuration": 0
+  "motionDuration": 0,
+  "keepAwakeBlocksSleep": true
 }

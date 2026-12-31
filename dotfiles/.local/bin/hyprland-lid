@@ -1,0 +1,142 @@
+#!/usr/bin/env -S nu --no-config-file
+
+use std/log
+
+def state-file [] {
+    let state_dir = ($env.XDG_STATE_HOME? | default $"($env.HOME)/.local/state")
+    $state_dir | path join "hyprland-lid.json"
+}
+
+def get-monitors [] {
+    hyprctl monitors all -j | from json
+}
+
+def internal-monitor [] {
+    let monitors = (get-monitors | where {|m|
+        ($m.name | str starts-with "eDP-") or ($m.name | str starts-with "LVDS-")
+    })
+    if ($monitors | is-empty) {
+        return null
+    }
+    $monitors | first
+}
+
+def has-external [internal] {
+    let external = (get-monitors | where disabled == false | where {|m| $m.name != $internal.name })
+    not ($external | is-empty)
+}
+
+def lid-is-closed [] {
+    let result = (
+        ^busctl get-property org.freedesktop.UPower /org/freedesktop/UPower org.freedesktop.UPower LidIsClosed
+        | complete
+    )
+    if $result.exit_code == 0 {
+        return (($result.stdout | str trim) == "b true")
+    }
+
+    let state_files = (glob /proc/acpi/button/lid/*/state)
+    if ($state_files | is-empty) {
+        error make { msg: "Could not determine lid state" }
+    }
+    open ($state_files | first) | str contains "closed"
+}
+
+def remember-display [monitor] {
+    let file = state-file
+    mkdir ($file | path dirname)
+    let state = {
+        name: $monitor.name
+        mode: $"($monitor.width)x($monitor.height)@($monitor.refreshRate)"
+        position: $"($monitor.x)x($monitor.y)"
+        scale: $monitor.scale
+    }
+    log debug $"Remembering internal display: mode=($state.mode), position=($state.position), scale=($state.scale)"
+    $state | to json | save --force $file
+}
+
+def disable-internal [] {
+    let internal = (internal-monitor)
+    if ($internal | is-empty) {
+        return
+    }
+    if $internal.disabled {
+        return
+    }
+    if not (has-external $internal) {
+        log info "No active external display; keeping internal display enabled"
+        return
+    }
+
+    remember-display $internal
+    log info $"Disabling internal display ($internal.name) because the lid is closed"
+    hyprctl eval $"
+        hl.monitor\({
+            output = '($internal.name)',
+            disabled = true,
+        }\)
+    "
+}
+
+def enable-internal [] {
+    let internal = (internal-monitor)
+    if ($internal | is-empty) or (not $internal.disabled) {
+        return
+    }
+
+    let file = state-file
+    if (not ($file | path exists)) and $internal.width > 0 and $internal.height > 0 {
+        remember-display $internal
+    }
+
+    if ($file | path exists) {
+        let saved = (open $file)
+        log info $"Enabling internal display ($saved.name) with saved configuration"
+        hyprctl eval $"
+            hl.monitor\({
+                output = '($saved.name)',
+                mode = '($saved.mode)',
+                position = '($saved.position)',
+                scale = ($saved.scale),
+                disabled = false,
+            }\)
+        "
+    } else {
+        log info $"Enabling internal display ($internal.name)"
+        hyprctl eval $"
+            hl.monitor\({
+                output = '($internal.name)',
+                disabled = false,
+            }\)
+        "
+    }
+}
+
+def main [state?: string] {
+    match $state {
+        "closed" | "off" => {
+            disable-internal
+        }
+
+        "open" | "on" => {
+            enable-internal
+        }
+
+        null | "apply" => {
+            let internal = (internal-monitor)
+            if ($internal | is-empty) or not (lid-is-closed) {
+                return
+            }
+
+            if (has-external $internal) {
+                disable-internal
+            } else {
+                enable-internal
+            }
+        }
+
+        _ => {
+            error make { msg: $"Unknown lid state: ($state)" }
+        }
+    }
+}

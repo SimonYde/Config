@@ -13,16 +13,15 @@ hl.monitor({
     sdrsaturation = 1.0,
     sdr_max_luminance = 450,
 })
-hl.env('AUX_DISPLAY', 'HDMI-A-1')
 
-hl.workspace_rule({ workspace = '1', monitor = 'DP-1' })
-hl.workspace_rule({ workspace = '2', monitor = 'DP-1' })
-hl.workspace_rule({ workspace = '3', monitor = 'DP-1' })
-hl.workspace_rule({ workspace = '4', monitor = 'DP-1' })
-hl.workspace_rule({ workspace = '5', monitor = 'DP-1' })
-hl.workspace_rule({ workspace = '6', monitor = 'DP-1' })
-hl.workspace_rule({ workspace = '7', monitor = 'DP-1' })
-hl.workspace_rule({ workspace = '8', monitor = 'DP-1' })
+local primary_monitor = 'DP-1'
+local auxiliary_monitor = 'HDMI-A-1'
 
-hl.workspace_rule({ workspace = '9', monitor = 'HDMI-A-1' })
-hl.workspace_rule({ workspace = '10', monitor = 'HDMI-A-1' })
+hl.env('AUX_DISPLAY', auxiliary_monitor)
+
+for i = 1, 8 do
+    hl.workspace_rule({ workspace = tostring(i), monitor = primary_monitor })
+end
+
+hl.workspace_rule({ workspace = '9', monitor = auxiliary_monitor })
+hl.workspace_rule({ workspace = '10', monitor = auxiliary_monitor })
