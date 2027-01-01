@@ -98,6 +98,11 @@ in
 
     opencode.enable = true;
 
+    netbird-site-vpn = {
+      enable = true;
+      lanCidrs = [ "192.168.1.0/24" ];
+    };
+
     samba.enable = true;
     syncthing.enable = true;
     fstrim.enable = true;

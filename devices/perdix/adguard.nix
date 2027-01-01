@@ -35,6 +35,8 @@ in
             "fdfa:fe4a:6cb4:6dc1:fe37:3e8f:729a:bfd7" # netbird
           ];
           upstream_dns = [
+            "[/i.simonyde.com/]127.0.0.1:5053"
+            "[/nodes.nb.simonyde.com/]127.0.0.1:5053"
             "quic://9.9.9.9"
             "quic://149.112.112.112"
           ];
